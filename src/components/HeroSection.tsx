@@ -4,7 +4,7 @@ import { Download, Github, Linkedin, ExternalLink } from "lucide-react";
 import {
   SiHtml5, SiCss3, SiBootstrap, SiTailwindcss, SiJavascript, SiTypescript,
   SiReact, SiNextdotjs, SiVite, SiNodedotjs, SiExpress, SiPhp,
-  SiLaravel, SiMysql, SiNpm, SiGithub
+  SiLaravel, SiMysql, SiNpm, SiGithub, SiWhatsapp
 } from "react-icons/si";
 import GlyphRing from "./GlyphRing";
 import TypeWriter from "./TypeWriter";
@@ -129,6 +129,15 @@ const HeroSection = () => {
                     title="LinkedIn"
                   >
                     <Linkedin className="w-4 h-4" />
+                  </a>
+                  <a
+                    href="https://wa.me/971589381058"
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    className="w-9 h-9 flex items-center justify-center border border-nothing-border text-muted-foreground hover:border-nothing-red hover:text-nothing-red transition-all hoverable shadow-[2px_2px_0px_0px_rgba(255,255,255,0.05)] hover:shadow-none active:translate-x-[1px] active:translate-y-[1px]"
+                    title="WhatsApp"
+                  >
+                    <SiWhatsapp className="w-4 h-4" />
                   </a>
                 </div>
               </div>
