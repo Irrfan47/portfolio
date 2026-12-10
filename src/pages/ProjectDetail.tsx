@@ -4,6 +4,7 @@ import { ArrowLeft, ExternalLink, Terminal, Github, ChevronLeft, ChevronRight } 
 import { projects } from "@/data/projects";
 import { getNotFoundSEO, getProjectSEO, updateDOMSEO } from "@/utils/seo";
 import StatusBar from "@/components/StatusBar";
+import NotFound from "./NotFound";
 import { useState, useEffect } from "react";
 
 const ProjectDetail = () => {
@@ -23,20 +24,7 @@ const ProjectDetail = () => {
   }, [id, project]);
 
   if (!project) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="font-display text-4xl text-foreground mb-4">404</h1>
-          <p className="font-mono text-muted-foreground mb-6">PROJECT_NOT_FOUND</p>
-          <Link
-            to="/"
-            className="font-mono text-sm text-nothing-red hover:underline"
-          >
-            ← RETURN_TO_HOME
-          </Link>
-        </div>
-      </div>
-    );
+    return <NotFound />;
   }
 
   const nextImage = () => {
