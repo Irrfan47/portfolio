@@ -1,15 +1,8 @@
-import { motion } from "framer-motion";
-
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <motion.footer
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      className="py-8 border-t border-nothing-border"
-    >
+    <footer className="py-8 border-t border-nothing-border">
       <div className="container px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-4">
@@ -20,7 +13,7 @@ const Footer = () => {
           </div>
 
           <div className="font-mono text-xs text-muted-foreground text-center sm:text-right">
-            <p>© {currentYear} KAUNG KHANT MG MG. ALL RIGHTS RESERVED.</p>
+            <p suppressHydrationWarning>© {currentYear} KAUNG KHANT MG MG. ALL RIGHTS RESERVED.</p>
             <p className="mt-1">DESIGNED WITH NOTHING OS AESTHETICS.</p>
           </div>
         </div>
@@ -28,7 +21,7 @@ const Footer = () => {
         {/* Barcode */}
         <div className="mt-8 barcode" />
       </div>
-    </motion.footer>
+    </footer>
   );
 };
 

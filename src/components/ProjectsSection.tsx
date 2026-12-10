@@ -15,13 +15,7 @@ const ProjectsSection = () => {
     <section className="py-8 relative">
       <div className="container px-4 sm:px-6">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-12"
-        >
+        <div className="mb-12">
           <div className="flex items-center gap-3 mb-2">
             <div className="w-2 h-2 rounded-full bg-nothing-red" />
             <span className="font-mono text-xs text-muted-foreground tracking-widest uppercase">
@@ -31,24 +25,18 @@ const ProjectsSection = () => {
           <h2 className="font-custom text-3xl sm:text-4xl text-foreground tracking-wide mt-4">
             PROJECTS
           </h2>
-        </motion.div>
+        </div>
 
         {/* App Drawer Grid - 3 cards per row on desktop, 1 on mobile */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-          {projects.map((project, index) => {
-            const isHidden = index >= visibleCount;
-
+          {projects.slice(0, visibleCount).map((project) => {
             return (
               <Link
                 key={project.id}
                 to={`/project/${project.id}/`}
-                className={`w-full ${isHidden ? "hidden" : "block"}`}
+                className="w-full block"
               >
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.1 * (index % 3), duration: 0.4 }}
                   whileHover={{ y: -4 }}
                   className="glass-panel p-4 sm:p-5 relative group cursor-pointer glitch-hover hoverable h-full flex flex-col justify-between overflow-hidden border border-nothing-border hover:border-nothing-red/50 transition-all duration-300"
                 >
@@ -138,36 +126,11 @@ const ProjectsSection = () => {
           })}
         </div>
 
-        {/* Fallback for non-JavaScript search crawlers */}
-        <noscript>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-6">
-            {projects.slice(6).map((project) => (
-              <a
-                key={`noscript-${project.id}`}
-                href={`/project/${project.id}/`}
-                className="w-full block glass-panel p-4 sm:p-5 border border-nothing-border"
-              >
-                <h3 className="font-mono text-base font-medium text-foreground mb-2">
-                  {project.name}
-                </h3>
-                <p className="font-mono text-xs text-muted-foreground mb-4">
-                  {project.description}
-                </p>
-                <span className="font-mono text-xs text-nothing-red">VIEW_PROJECT →</span>
-              </a>
-            ))}
-          </div>
-        </noscript>
-
         {/* Load More Button */}
         {visibleCount < projects.length && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="flex flex-col items-center justify-center mt-10 sm:mt-12 gap-2"
-          >
+          <div className="flex flex-col items-center justify-center mt-10 sm:mt-12 gap-2">
             <button
+              type="button"
               onClick={handleLoadMore}
               className="group flex flex-col items-center gap-2"
             >
@@ -179,8 +142,32 @@ const ProjectsSection = () => {
               </div>
               <div className="w-px h-6 sm:h-8 bg-gradient-to-b from-nothing-red/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </button>
-          </motion.div>
+          </div>
         )}
+
+        {/* Compact Project Directory — keeps all 14 project routes visibly crawlable */}
+        <nav
+          aria-label="All projects directory"
+          className="mt-8 glass-panel p-4 sm:p-5 border border-nothing-border"
+        >
+          <div className="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-nothing-border/60">
+            <span className="font-mono text-xs text-muted-foreground tracking-wider uppercase">
+              // MODULE_DIRECTORY ({projects.length})
+            </span>
+          </div>
+          <ul className="flex flex-wrap gap-2">
+            {projects.map((project) => (
+              <li key={`dir-${project.id}`}>
+                <Link
+                  to={`/project/${project.id}/`}
+                  className="inline-block px-2.5 py-1 border border-nothing-border/70 font-mono text-xs text-muted-foreground hover:text-nothing-red hover:border-nothing-red/60 transition-colors hoverable"
+                >
+                  {project.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </section>
   );

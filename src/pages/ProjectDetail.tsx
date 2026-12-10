@@ -2,7 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ExternalLink, Terminal, Github, ChevronLeft, ChevronRight } from "lucide-react";
 import { projects } from "@/data/projects";
-import { getProjectSEO, updateDOMSEO } from "@/utils/seo";
+import { getNotFoundSEO, getProjectSEO, updateDOMSEO } from "@/utils/seo";
 import StatusBar from "@/components/StatusBar";
 import { useState, useEffect } from "react";
 
@@ -17,6 +17,8 @@ const ProjectDetail = () => {
     if (project) {
       const seo = getProjectSEO(project);
       updateDOMSEO(seo);
+    } else {
+      updateDOMSEO(getNotFoundSEO());
     }
   }, [id, project]);
 
@@ -71,8 +73,8 @@ const ProjectDetail = () => {
           <div className="container px-4 sm:px-6">
             {/* Back Button */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
+              initial={false}
+              animate={{ x: 0 }}
               transition={{ duration: 0.3 }}
               className="mb-8"
             >
@@ -87,8 +89,8 @@ const ProjectDetail = () => {
 
             {/* Project Header */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={false}
+              animate={{ y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
               className="glass-panel p-6 sm:p-8 mb-6"
             >
@@ -177,8 +179,8 @@ const ProjectDetail = () => {
 
             {/* Tech Stack */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={false}
+              animate={{ y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
               className="glass-panel p-6 sm:p-8 mb-6"
             >
@@ -193,26 +195,23 @@ const ProjectDetail = () => {
               </h2>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-                {project.techStack.map((tech, index) => (
-                  <motion.div
+                {project.techStack.map((tech) => (
+                  <div
                     key={tech}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.3 + index * 0.05 }}
                     className="glass-panel p-3 text-center group hover:border-nothing-red transition-colors"
                   >
                     <span className="font-mono text-xs text-foreground group-hover:text-nothing-red transition-colors">
                       {tech}
                     </span>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </motion.div>
 
             {/* Screenshots Carousel */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={false}
+              animate={{ y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
               className="glass-panel p-6 sm:p-8 mb-6"
             >
@@ -229,7 +228,7 @@ const ProjectDetail = () => {
               {project.screenshots.length > 0 ? (
                 <div className="relative group">
                   <div className="aspect-video bg-muted border border-nothing-border overflow-hidden relative rounded-lg">
-                    <AnimatePresence mode="wait">
+                    <AnimatePresence mode="wait" initial={false}>
                       <motion.img
                         key={currentImageIndex}
                         src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}${project.screenshots[currentImageIndex]}`}
@@ -290,8 +289,8 @@ const ProjectDetail = () => {
 
               return (
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={false}
+                  animate={{ y: 0 }}
                   transition={{ duration: 0.5, delay: 0.4 }}
                   className="glass-panel p-6 sm:p-8"
                 >

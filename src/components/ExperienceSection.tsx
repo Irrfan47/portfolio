@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 
@@ -59,8 +59,8 @@ const ExperienceSection = () => {
       <div className="container px-4 sm:px-6">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={false}
+          whileInView={{ y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
           className="mb-12"
@@ -77,13 +77,7 @@ const ExperienceSection = () => {
         </motion.div>
 
         {/* System Log Container */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="glass-panel p-6 sm:p-8 relative"
-        >
+        <div className="glass-panel p-6 sm:p-8 relative">
           {/* Terminal Header */}
           <div className="flex items-center gap-4 mb-6 pb-4 border-b border-nothing-border">
             <span className="font-mono text-xs text-muted-foreground">
@@ -94,79 +88,87 @@ const ExperienceSection = () => {
 
           {/* Log Entries */}
           <div className="space-y-2">
-            {experiences.map((exp, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 * index, duration: 0.4 }}
-                className="border border-nothing-border hover:border-nothing-red/50 transition-colors"
-              >
-                {/* Clickable Header */}
-                <button
-                  onClick={() => toggleExpand(index)}
-                  className={`w-full flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-4 font-mono text-sm text-left hoverable ${exp.active ? "text-foreground" : "text-muted-foreground"
-                    }`}
-                >
-                  <span className={exp.active ? "text-nothing-red" : "text-emerald-400"}>
-                    [{exp.status}]
-                  </span>
-                  <span className="text-foreground">{exp.title}</span>
-                  <span className="text-muted-foreground hidden sm:inline">—</span>
-                  <span className="text-muted-foreground">{exp.company}</span>
-                  <span className="text-nothing-border hidden sm:inline">|</span>
-                  <span className="text-muted-foreground text-xs">({exp.period})</span>
-                  {exp.active && (
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-nothing-red animate-pulse" />
-                      <span className="text-nothing-red text-xs">CURRENT</span>
-                    </span>
-                  )}
-                  <ChevronDown
-                    className={`w-4 h-4 ml-auto text-muted-foreground transition-transform duration-300 ${expandedIndex === index ? "rotate-180" : ""
-                      }`}
-                  />
-                </button>
+            {experiences.map((exp, index) => {
+              const isExpanded = expandedIndex === index;
+              const panelId = `experience-panel-${index}`;
+              const triggerId = `experience-trigger-${index}`;
 
-                {/* Expandable Content */}
-                <AnimatePresence>
-                  {expandedIndex === index && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-4 pb-4 border-t border-nothing-border/50">
-                        <div className="pt-4 space-y-4">
-                          <p className="font-mono text-xs text-muted-foreground">
-                            {exp.description}
-                          </p>
-                          <div>
-                            <span className="font-mono text-xs text-nothing-red mb-2 block">
-                              &gt; RESPONSIBILITIES:
-                            </span>
-                            <ul className="space-y-2">
-                              {exp.responsibilities.map((resp, respIndex) => (
-                                <li
-                                  key={respIndex}
-                                  className="font-mono text-xs text-foreground flex items-start gap-2"
-                                >
-                                  <span className="text-nothing-border mt-0.5">—</span>
-                                  <span>{resp}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
+              return (
+                <div
+                  key={index}
+                  className="border border-nothing-border hover:border-nothing-red/50 transition-colors"
+                >
+                  {/* Clickable Header */}
+                  <button
+                    id={triggerId}
+                    type="button"
+                    aria-expanded={isExpanded}
+                    aria-controls={panelId}
+                    onClick={() => toggleExpand(index)}
+                    className={`w-full flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-4 font-mono text-sm text-left hoverable ${exp.active ? "text-foreground" : "text-muted-foreground"
+                      }`}
+                  >
+                    <span className={exp.active ? "text-nothing-red" : "text-emerald-400"}>
+                      [{exp.status}]
+                    </span>
+                    <span className="text-foreground">{exp.title}</span>
+                    <span className="text-muted-foreground hidden sm:inline">—</span>
+                    <span className="text-muted-foreground">{exp.company}</span>
+                    <span className="text-nothing-border hidden sm:inline">|</span>
+                    <span className="text-muted-foreground text-xs">({exp.period})</span>
+                    {exp.active && (
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-nothing-red animate-pulse" />
+                        <span className="text-nothing-red text-xs">CURRENT</span>
+                      </span>
+                    )}
+                    <ChevronDown
+                      className={`w-4 h-4 ml-auto text-muted-foreground transition-transform duration-300 ${isExpanded ? "rotate-180" : ""
+                        }`}
+                    />
+                  </button>
+
+                  {/* Expandable Content (mounted in DOM for accessibility & SEO) */}
+                  <motion.div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={triggerId}
+                    aria-hidden={!isExpanded}
+                    initial={false}
+                    animate={{
+                      height: isExpanded ? "auto" : 0,
+                      opacity: isExpanded ? 1 : 0,
+                    }}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                    className="overflow-hidden"
+                  >
+                    <div className="px-4 pb-4 border-t border-nothing-border/50">
+                      <div className="pt-4 space-y-4">
+                        <p className="font-mono text-xs text-muted-foreground">
+                          {exp.description}
+                        </p>
+                        <div>
+                          <span className="font-mono text-xs text-nothing-red mb-2 block">
+                            &gt; RESPONSIBILITIES:
+                          </span>
+                          <ul className="space-y-2">
+                            {exp.responsibilities.map((resp, respIndex) => (
+                              <li
+                                key={respIndex}
+                                className="font-mono text-xs text-foreground flex items-start gap-2"
+                              >
+                                <span className="text-nothing-border mt-0.5">—</span>
+                                <span>{resp}</span>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
                       </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            ))}
+                    </div>
+                  </motion.div>
+                </div>
+              );
+            })}
           </div>
 
           {/* Footer */}
@@ -175,7 +177,7 @@ const ExperienceSection = () => {
               END OF LOG — {experiences.length} entries loaded — click to expand
             </span>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,5 +1,4 @@
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 
 interface TypeWriterProps {
   text: string;
@@ -7,42 +6,50 @@ interface TypeWriterProps {
   speed?: number;
 }
 
-const TypeWriter = ({ text, delay = 0, speed = 20 }: TypeWriterProps) => {
-  const [displayText, setDisplayText] = useState("");
-  const [started, setStarted] = useState(false);
+const TypeWriter = ({ text, delay = 0 }: TypeWriterProps) => {
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [revealDone, setRevealDone] = useState(false);
 
   useEffect(() => {
-    const startTimer = setTimeout(() => setStarted(true), delay * 1000);
-    return () => clearTimeout(startTimer);
+    const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(mql.matches);
+
+    const handleChange = (e: MediaQueryListEvent) => {
+      setPrefersReducedMotion(e.matches);
+    };
+    mql.addEventListener("change", handleChange);
+
+    if (mql.matches) {
+      setRevealDone(true);
+      return () => mql.removeEventListener("change", handleChange);
+    }
+
+    const timer = setTimeout(() => {
+      setRevealDone(true);
+    }, Math.max(200, delay * 1000));
+
+    return () => {
+      clearTimeout(timer);
+      mql.removeEventListener("change", handleChange);
+    };
   }, [delay]);
 
-  useEffect(() => {
-    if (!started) return;
-
-    let i = 0;
-    const timer = setInterval(() => {
-      if (i < text.length) {
-        setDisplayText(text.slice(0, i + 1));
-        i++;
-      } else {
-        clearInterval(timer);
-      }
-    }, speed);
-
-    return () => clearInterval(timer);
-  }, [started, text, speed]);
-
   return (
-    <motion.span
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay }}
-    >
-      {displayText}
-      {displayText.length < text.length && (
-        <span className="inline-block w-2 h-4 bg-nothing-red ml-1 animate-pulse" />
+    <span className="relative inline">
+      <span
+        className={`transition-colors duration-700 ${
+          prefersReducedMotion || revealDone ? "text-foreground" : "text-foreground/80"
+        }`}
+      >
+        {text}
+      </span>
+      {!prefersReducedMotion && (
+        <span
+          aria-hidden="true"
+          className="inline-block w-2 h-4 bg-nothing-red ml-1 align-middle animate-pulse"
+        />
       )}
-    </motion.span>
+    </span>
   );
 };
 

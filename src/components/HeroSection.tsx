@@ -32,7 +32,7 @@ const skills = [
 const techStack = [...skills, ...skills]; // Double for seamless CSS marquee (translateX(-50%))
 
 const HeroSection = () => {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleDownloadResume = async (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -50,8 +50,8 @@ const HeroSection = () => {
       <div className="container px-4 sm:px-6">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={false}
+          animate={{ y: 0 }}
           transition={{ delay: 0.3 }}
           className="mb-8"
         >
@@ -67,8 +67,8 @@ const HeroSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           {/* Widget A - Main Intro */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={false}
+            animate={{ y: 0 }}
             transition={{ delay: 0.4, duration: 0.6 }}
             className="lg:col-span-7 glass-panel p-6 sm:p-8 relative overflow-hidden"
           >
@@ -165,8 +165,8 @@ const HeroSection = () => {
 
           {/* Widget B - Profile Photo */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={false}
+            animate={{ scale: 1 }}
             transition={{ delay: 0.5, duration: 0.6 }}
             className="lg:col-span-5 glass-panel p-6 relative flex items-center justify-center min-h-[300px] lg:min-h-0 overflow-hidden group"
           >
@@ -181,7 +181,7 @@ const HeroSection = () => {
                 <Skeleton className="absolute inset-0 w-full h-full rounded-full" />
               )}
               <motion.img
-                initial={{ opacity: 0 }}
+                initial={false}
                 animate={{ opacity: isLoading ? 0 : 1 }}
                 transition={{ duration: 0.5 }}
                 onLoad={() => setIsLoading(false)}
@@ -204,8 +204,8 @@ const HeroSection = () => {
 
           {/* Widget C - About Terminal */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={false}
+            animate={{ y: 0 }}
             transition={{ delay: 0.6, duration: 0.6 }}
             className="lg:col-span-12 glass-panel p-6 sm:p-8"
           >

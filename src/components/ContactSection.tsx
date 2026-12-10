@@ -68,8 +68,8 @@ const ContactSection = () => {
       <div className="container px-4 sm:px-6">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={false}
+          whileInView={{ y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
           className="mb-8"
@@ -88,8 +88,8 @@ const ContactSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* CLI Form */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={false}
+            whileInView={{ x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
             className="lg:col-span-7 glass-panel p-5 sm:p-6 flex flex-col"
@@ -184,8 +184,8 @@ const ContactSection = () => {
 
           {/* Connection Links */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={false}
+            whileInView={{ x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
             className="lg:col-span-5 flex flex-col justify-between gap-5"

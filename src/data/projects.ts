@@ -19,6 +19,7 @@ export interface Project {
   seoDescription?: string;
   schemaType?: "SoftwareApplication" | "WebApplication" | "CreativeWork";
   relatedProjectIds?: string[];
+  lastModified?: string;
 }
 
 export const projects: Project[] = [
@@ -47,7 +48,8 @@ export const projects: Project[] = [
     seoTitle: "AIU Procurement System — Digital University Purchasing Platform | Kaung Khant Mg Mg",
     seoDescription: "Web-based procurement management platform for Albukhary International University transitioning manual purchasing into a modern digital workflow.",
     schemaType: "WebApplication",
-    relatedProjectIds: ["allocation-management-system", "quotation-management-system", "budget-management-system"]
+    relatedProjectIds: ["allocation-management-system", "quotation-management-system", "budget-management-system"],
+    lastModified: "2026-10-29"
   },
   {
     id: "kkbda-library-system",
@@ -74,7 +76,8 @@ export const projects: Project[] = [
     seoTitle: "KKBDA Library System — Custom Library Management & Koha Migration | Kaung Khant Mg Mg",
     seoDescription: "Custom library management system for KKBDA Library in Jitra, Malaysia, featuring legacy Koha migration of 9k+ records and automated cron jobs.",
     schemaType: "WebApplication",
-    relatedProjectIds: ["allocation-management-system", "enterprise-management-system", "helpdesk-system"]
+    relatedProjectIds: ["allocation-management-system", "enterprise-management-system", "helpdesk-system"],
+    lastModified: "2026-10-29"
   },
   {
     id: "classical-architect-landing-website",
@@ -98,8 +101,9 @@ export const projects: Project[] = [
     ],
     featured: true,
     seoTitle: "Classical Architect — Architecture CMS & Admin Dashboard | Kaung Khant Mg Mg",
-    schemaType: "WebApplication",
-    relatedProjectIds: ["padetha-rusk", "personal-portfolio", "filmophia"]
+    schemaType: "CreativeWork",
+    relatedProjectIds: ["padetha-rusk", "personal-portfolio", "filmophia"],
+    lastModified: "2026-09-01"
   },
   {
     id: "fleet-management-system",
@@ -125,7 +129,8 @@ export const projects: Project[] = [
     featured: true,
     seoTitle: "Fleet Management System — Enterprise Fleet & Logistics Platform | Kaung Khant Mg Mg",
     schemaType: "WebApplication",
-    relatedProjectIds: ["allocation-management-system", "enterprise-management-system", "equipment-management-system"]
+    relatedProjectIds: ["allocation-management-system", "enterprise-management-system", "web-app-vulnerability-scanner"],
+    lastModified: "2026-09-01"
   },
   {
     id: "filmophia",
@@ -151,7 +156,8 @@ export const projects: Project[] = [
     featured: true,
     seoTitle: "Filmophia — Real-time Movie Discovery & Streaming Catalog | Kaung Khant Mg Mg",
     schemaType: "WebApplication",
-    relatedProjectIds: ["personal-portfolio", "classical-architect-landing-website", "padetha-rusk"]
+    relatedProjectIds: ["personal-portfolio", "classical-architect-landing-website", "padetha-rusk"],
+    lastModified: "2026-09-01"
   },
 
   {
@@ -175,7 +181,8 @@ export const projects: Project[] = [
     featured: true,
     seoTitle: "Padetha Rusk — Heritage Brand Digital Platform & UX Design | Kaung Khant Mg Mg",
     schemaType: "CreativeWork",
-    relatedProjectIds: ["classical-architect-landing-website", "personal-portfolio", "filmophia"]
+    relatedProjectIds: ["classical-architect-landing-website", "personal-portfolio", "filmophia"],
+    lastModified: "2026-09-01"
   },
   {
     id: "budget-management-system",
@@ -201,7 +208,8 @@ export const projects: Project[] = [
     featured: true,
     seoTitle: "Budget Management System — Multi-Role Financial Workflow Engine | Kaung Khant Mg Mg",
     schemaType: "WebApplication",
-    relatedProjectIds: ["allocation-management-system", "quotation-management-system", "enterprise-management-system"]
+    relatedProjectIds: ["allocation-management-system", "quotation-management-system", "enterprise-management-system"],
+    lastModified: "2026-09-01"
   },
   {
     id: "allocation-management-system",
@@ -225,7 +233,8 @@ export const projects: Project[] = [
     featured: true,
     seoTitle: "Allocation Management System — Government Resource Platform | Kaung Khant Mg Mg",
     schemaType: "WebApplication",
-    relatedProjectIds: ["fleet-management-system", "budget-management-system", "enterprise-management-system"]
+    relatedProjectIds: ["fleet-management-system", "budget-management-system", "enterprise-management-system"],
+    lastModified: "2026-09-01"
   },
   {
     id: "helpdesk-system",
@@ -250,7 +259,8 @@ export const projects: Project[] = [
     featured: true,
     seoTitle: "Helpdesk System — Enterprise Ticket Management & SLA Tracking | Kaung Khant Mg Mg",
     schemaType: "WebApplication",
-    relatedProjectIds: ["enterprise-management-system", "equipment-management-system", "quotation-management-system"]
+    relatedProjectIds: ["enterprise-management-system", "equipment-management-system", "quotation-management-system"],
+    lastModified: "2026-09-01"
   },
   {
     id: "equipment-management-system",
@@ -276,7 +286,8 @@ export const projects: Project[] = [
     featured: false,
     seoTitle: "Equipment Management System — Asset Lifecycle Tracking & Audits | Kaung Khant Mg Mg",
     schemaType: "WebApplication",
-    relatedProjectIds: ["fleet-management-system", "enterprise-management-system", "helpdesk-system"]
+    relatedProjectIds: ["fleet-management-system", "enterprise-management-system", "helpdesk-system"],
+    lastModified: "2026-09-01"
   },
   {
     id: "quotation-management-system",
@@ -302,7 +313,8 @@ export const projects: Project[] = [
     featured: false,
     seoTitle: "Quotation Management System — B2B Workflow & Approval Engine | Kaung Khant Mg Mg",
     schemaType: "WebApplication",
-    relatedProjectIds: ["budget-management-system", "enterprise-management-system", "helpdesk-system"]
+    relatedProjectIds: ["budget-management-system", "enterprise-management-system", "helpdesk-system"],
+    lastModified: "2026-09-01"
   },
   {
     id: "web-app-vulnerability-scanner",
@@ -325,7 +337,8 @@ export const projects: Project[] = [
     featured: false,
     seoTitle: "Web App Vulnerability Scanner — SQL Injection & XSS Security Tool | Kaung Khant Mg Mg",
     schemaType: "SoftwareApplication",
-    relatedProjectIds: ["fleet-management-system", "enterprise-management-system", "personal-portfolio"]
+    relatedProjectIds: ["fleet-management-system", "enterprise-management-system", "personal-portfolio"],
+    lastModified: "2026-09-01"
   },
   {
     id: "enterprise-management-system",
@@ -352,7 +365,8 @@ export const projects: Project[] = [
     featured: true,
     seoTitle: "Enterprise Management System — Unified ERP & Operational Modules | Kaung Khant Mg Mg",
     schemaType: "WebApplication",
-    relatedProjectIds: ["fleet-management-system", "helpdesk-system", "quotation-management-system"]
+    relatedProjectIds: ["fleet-management-system", "helpdesk-system", "quotation-management-system"],
+    lastModified: "2026-09-01"
   },
   {
     id: "personal-portfolio",
@@ -362,7 +376,7 @@ export const projects: Project[] = [
     company: {
       name: "Personal Project",
       logo: "/images/companies/personal-project.svg",
-      url: "https://portfolio.xzett.me"
+      url: "https://portfolio.xzett.me/"
     },
     description: "Performance-optimized portfolio with Nothing OS aesthetic, custom spring-physics cursor, and 98 Lighthouse score.",
     fullDescription: "Personal portfolio built with a Nothing OS-inspired design language — featuring a custom spring-physics cursor, terminal-style boot sequence, and bento grid layout. Optimized for Core Web Vitals with prerendered HTML for SEO, Brotli compression, and intelligent code splitting.\n\nChallenge: Achieving premium animation quality (custom cursor, page transitions, scroll-driven effects) while maintaining sub-100ms interaction latency on lower-end mobile devices.\nSolution: Implemented hardware-accelerated spring physics using Framer Motion's useSpring with tuned stiffness/damping values. Separated animation-heavy components into lazy-loaded chunks, prerendered static HTML with Puppeteer for instant first paint, and achieved a 98 Lighthouse Performance score with a 12kB first-paint bundle.",
@@ -374,11 +388,12 @@ export const projects: Project[] = [
       "/images/projects/portfolio/portfolio4.webp"
     ],
     sourceCode: "https://github.com/Irrfan47/portfolio",
-    liveUrl: "https://portfolio.xzett.me",
+    liveUrl: "https://portfolio.xzett.me/",
     featured: true,
     seoTitle: "Personal Portfolio — Nothing OS Aesthetic & React Architecture | Kaung Khant Mg Mg",
-    schemaType: "WebApplication",
-    relatedProjectIds: ["filmophia", "padetha-rusk", "classical-architect-landing-website"]
+    schemaType: "CreativeWork",
+    relatedProjectIds: ["filmophia", "padetha-rusk", "web-app-vulnerability-scanner"],
+    lastModified: "2026-09-01"
   }
 ];
 

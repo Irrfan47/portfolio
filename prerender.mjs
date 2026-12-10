@@ -1,6 +1,7 @@
 import { build as viteBuild } from "vite";
 import esbuild from "esbuild";
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from "node:fs";
+import { execSync } from "node:child_process";
 import { resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -123,6 +124,14 @@ function injectProjectSEO(html, seo) {
   // Replace twitter:image
   if (modified.includes('name="twitter:image"')) {
     modified = modified.replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:image" content="${seo.ogImage}" />`);
+  }
+
+  // Scope homepage ProfilePage / WebSite JSON-LD blocks
+  if (!seo.isHomepage) {
+    modified = modified.replace(/\s*<script[^>]*data-homepage-schema="true"[^>]*>[\s\S]*?<\/script>/gi, "");
+  }
+  if (seo.noIndex) {
+    modified = modified.replace(/\s*<script[^>]*data-website-schema="true"[^>]*>[\s\S]*?<\/script>/gi, "");
   }
 
   // Inject or clean project JSON-LD schema in <head>
@@ -282,6 +291,17 @@ async function main() {
 
   // --- Generate synchronized canonical XML sitemap ---
   console.log("  → Generating synchronized sitemap.xml...");
+  let homepageLastMod = "2026-12-08";
+  try {
+    const gitDate = execSync(
+      'git log -n 1 --format="%cs" -- index.html src/pages/Index.tsx src/components/HeroSection.tsx src/components/ExperienceSection.tsx src/components/EducationSection.tsx src/components/CertificatesSection.tsx src/components/ProjectsSection.tsx src/components/ContactSection.tsx src/data/projects.ts',
+      { cwd: __dirname, encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] }
+    ).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(gitDate)) {
+      homepageLastMod = gitDate;
+    }
+  } catch {}
+
   const sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -291,14 +311,14 @@ async function main() {
   <!-- Homepage -->
   <url>
     <loc>https://portfolio.xzett.me/</loc>
-    <lastmod>2026-05-16</lastmod>
+    <lastmod>${homepageLastMod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <!-- Project Pages -->
 ${projects.map((p) => `  <url>
-    <loc>https://portfolio.xzett.me/project/${p.id}/</loc>
+    <loc>https://portfolio.xzett.me/project/${p.id}/</loc>${p.lastModified ? `\n    <lastmod>${p.lastModified}</lastmod>` : ""}
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>`).join("\n")}

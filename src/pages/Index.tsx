@@ -32,11 +32,15 @@ const checkBootStatus = (): boolean => {
 };
 
 const Index = () => {
-  const [bootComplete, setBootComplete] = useState(checkBootStatus);
+  // Match SSR initial state (BootSequence hidden) and check localStorage after mount to preserve hydration parity
+  const [bootComplete, setBootComplete] = useState(true);
   const location = useLocation();
 
   useEffect(() => {
     updateDOMSEO(getHomepageSEO());
+    if (!checkBootStatus()) {
+      setBootComplete(false);
+    }
   }, []);
 
   useEffect(() => {

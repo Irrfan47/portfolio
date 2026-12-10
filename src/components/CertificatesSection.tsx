@@ -28,8 +28,8 @@ const CertificatesSection = () => {
       <div className="container px-4 sm:px-6">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={false}
+          whileInView={{ y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
           className="mb-12"
@@ -56,8 +56,8 @@ const CertificatesSection = () => {
               className="block h-full"
             >
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={false}
+                whileInView={{ y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 * index, duration: 0.4 }}
                 className="glass-panel p-5 relative group hover:border-nothing-red/50 transition-colors hoverable h-full overflow-hidden"

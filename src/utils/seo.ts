@@ -38,7 +38,10 @@ export function getProjectSEO(project: Project): ProjectSEO {
     "url": canonicalUrl,
     "image": ogImage,
     "author": {
+      "@type": "Person",
       "@id": "https://portfolio.xzett.me/#person",
+      "name": "Kaung Khant Mg Mg",
+      "url": `${SITE_ORIGIN}/`,
     },
     "keywords": project.techStack.join(", "),
   };
@@ -99,6 +102,7 @@ export interface PageSEO {
   ogImage: string;
   ogType?: string;
   noIndex?: boolean;
+  isHomepage?: boolean;
 }
 
 export function getHomepageSEO(): PageSEO {
@@ -107,7 +111,8 @@ export function getHomepageSEO(): PageSEO {
     description: "Kaung Khant Mg Mg is a Full Stack Developer specializing in React, TypeScript, and high-performance scalable systems. Explore projects, technical skills, and professional experience.",
     canonicalUrl: `${SITE_ORIGIN}/`,
     ogImage: `${SITE_ORIGIN}/og-preview.png`,
-    ogType: "website"
+    ogType: "website",
+    isHomepage: true
   };
 }
 
@@ -122,12 +127,17 @@ export function getNotFoundSEO(): PageSEO {
   };
 }
 
+let cachedHomepageSchema: HTMLScriptElement | null = null;
+let cachedWebsiteSchema: HTMLScriptElement | null = null;
+
 export function updateDOMSEO(seo: {
   title: string;
   description: string;
   canonicalUrl: string;
   ogImage: string;
   ogType?: string;
+  noIndex?: boolean;
+  isHomepage?: boolean;
   schemaJson?: object;
 }) {
   document.title = seo.title;
@@ -181,6 +191,27 @@ export function updateDOMSEO(seo: {
   updateMeta('meta[name="twitter:title"]', "content", seo.title);
   updateMeta('meta[name="twitter:description"]', "content", seo.description);
   updateMeta('meta[name="twitter:image"]', "content", seo.ogImage);
+
+  // Scope homepage ProfilePage and WebSite JSON-LD schemas
+  const homepageScript = document.querySelector('script[data-homepage-schema="true"]') as HTMLScriptElement | null;
+  if (seo.isHomepage) {
+    if (!homepageScript && cachedHomepageSchema) {
+      document.head.appendChild(cachedHomepageSchema);
+    }
+  } else if (homepageScript) {
+    cachedHomepageSchema = homepageScript;
+    homepageScript.remove();
+  }
+
+  const websiteScript = document.querySelector('script[data-website-schema="true"]') as HTMLScriptElement | null;
+  if (seo.noIndex) {
+    if (websiteScript) {
+      cachedWebsiteSchema = websiteScript;
+      websiteScript.remove();
+    }
+  } else if (!websiteScript && cachedWebsiteSchema) {
+    document.head.appendChild(cachedWebsiteSchema);
+  }
 
   // Project JSON-LD Schema
   let script = document.querySelector('script[data-project-schema="true"]') as HTMLScriptElement | null;
