@@ -46,13 +46,6 @@ export function getProjectSEO(project: Project): ProjectSEO {
     "keywords": project.techStack.join(", "),
   };
 
-  if (project.liveUrl) {
-    baseSchema["sameAs"] = project.liveUrl;
-  }
-  if (project.sourceCode) {
-    baseSchema["codeRepository"] = project.sourceCode;
-  }
-
   const breadcrumbSchema = {
     "@type": "BreadcrumbList",
     "itemListElement": [
@@ -65,12 +58,6 @@ export function getProjectSEO(project: Project): ProjectSEO {
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Projects",
-        "item": `${SITE_ORIGIN}/#projects`
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
         "name": project.name,
         "item": canonicalUrl
       }

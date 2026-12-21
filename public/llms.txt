@@ -61,81 +61,75 @@ Full-stack developer with production experience shipping features used by govern
   - **Live URL:** https://peruntukan.kedah.gov.my
   - **Status:** LIVE (v2.0.0) | Organization: Nurkamal Network Sdn Bhd
   - **Tech Stack:** React, TypeScript, PHP, MySQL, Tailwind CSS
-  - **Description:** Government resource allocation platform serving 500+ concurrent users with role-based document workflows and budget audit trails in Kedah, Malaysia.
+  - **Description:** Live Kedah government resource allocation platform with role-based access, budget views, and document history.
 
 - [Filmophia](https://portfolio.xzett.me/project/filmophia/)
   - **Live URL:** https://filmophia.lovable.app/
   - **GitHub:** https://github.com/Irrfan47/filmophia
   - **Status:** LIVE (v1.0.0)
-  - **Tech Stack:** React, TypeScript, Supabase, Tailwind CSS, TMDB API, Framer Motion
-  - **Description:** Real-time movie discovery platform with Supabase auth, TMDB integration, and a glassmorphism UI achieving a 60% reduction in API lag.
+  - **Tech Stack:** React, TypeScript, Tailwind CSS, TanStack React Query, Supabase, TMDB API, Framer Motion, Vite
+  - **Description:** Movie discovery web app with Supabase auth, TMDB integration, personal watchlists, and React Query caching.
 
 - [Enterprise Management System](https://portfolio.xzett.me/project/enterprise-management-system/)
   - **Live URL:** https://ems.nurkamal.com.my/
   - **Status:** LIVE (v1.2.0) | Organization: Nurkamal Network Sdn Bhd
-  - **Tech Stack:** PHP, MySQL, Bootstrap 5, JavaScript, FontAwesome, Chart.js
-  - **Description:** Unified enterprise platform consolidating 6 operational modules: ticketing, quotation management, fleet tracking, staff management, inventory control, and executive dashboards.
+  - **Tech Stack:** PHP, MySQL, Bootstrap 5, jQuery, DataTables, Chart.js, PHPMailer, FontAwesome
+  - **Description:** Unified six-module enterprise management platform integrating tickets, staff, cards, quotations, vehicles, and stock.
 
 - [Helpdesk System](https://portfolio.xzett.me/project/helpdesk-system/)
   - **Live URL:** https://helpdesk.nurkamal.com.my/
   - **GitHub:** https://github.com/Irrfan47/helpdesk
   - **Status:** LIVE (v1.0.0) | Organization: Nurkamal Network Sdn Bhd
-  - **Tech Stack:** React, TypeScript, PHP, MySQL, Tailwind CSS, Vite
-  - **Description:** Enterprise ticket management with real-time notification pipelines, SLA tracking, file validation, and resolution analytics.
+  - **Tech Stack:** React, TypeScript, Tailwind CSS, Vite, PHP, MySQL, PHPMailer
+  - **Description:** Enterprise support ticketing platform with ticket discussions, database-backed notifications, and email alerts.
 
 - [Personal Portfolio](https://portfolio.xzett.me/project/personal-portfolio/)
   - **Live URL:** https://portfolio.xzett.me/
   - **GitHub:** https://github.com/Irrfan47/portfolio
   - **Status:** LIVE (v2.0.26)
-  - **Tech Stack:** React, TypeScript, Tailwind CSS, Vite, Framer Motion
-  - **Description:** Performance-optimized portfolio with Nothing OS aesthetic, custom spring-physics cursor, terminal boot sequence, and a 98 Lighthouse score.
+  - **Tech Stack:** React, TypeScript, Tailwind CSS, Framer Motion, Vite, Cloudflare Workers
+  - **Description:** Nothing OS-inspired developer portfolio with custom React SSR prerendering on Cloudflare Workers.
 
 - [AIU Procurement System](https://portfolio.xzett.me/project/aiu-procurement-system/)
   - **Status:** IN_DEV (v1.0.0) | Organization: Albukhary International University
-  - **Tech Stack:** React, TypeScript, PHP, MySQL, Tailwind CSS
-  - **Description:** Web-based university procurement platform transitioning manual purchasing workflows into a centralized digital management system with dynamic forms and role-based approvals.
+  - **Tech Stack:** React, TypeScript, Tailwind CSS, PHP, MySQL
+  - **Description:** Web-based procurement platform developed for Albukhary International University to digitize existing manual purchasing workflows.
 
 - [KKBDA Library System](https://portfolio.xzett.me/project/kkbda-library-system/)
   - **Status:** IN_DEV (v1.0.0) | Organization: KKBDA Community Library (Jitra, Malaysia)
-  - **Tech Stack:** React, TypeScript, PHP, MySQL, Tailwind CSS, Cron Jobs
-  - **Description:** Custom library management system modernizing legacy Koha operations, migrating 9,000+ bibliographic records with automated scheduled cron tasks for circulation and overdue fines.
+  - **Tech Stack:** React, TypeScript, Tailwind CSS, PHP, MySQL, Cron Jobs
+  - **Description:** Custom library management platform for KKBDA Community Library with completed Koha data migration, awaiting RFID integration before deployment.
 
 - [Classical Architect](https://portfolio.xzett.me/project/classical-architect-landing-website/)
   - **Status:** IN_DEV (v1.0.0)
-  - **Tech Stack:** React, TypeScript, PHP, MySQL, Tailwind CSS
-  - **Description:** Showcase site with secure admin control panel, PHP backend, and MySQL database for real-time content and image updates.
+  - **Tech Stack:** React, TypeScript, Tailwind CSS, PHP, MySQL
+  - **Description:** Architectural showcase website with an admin panel for managing content, projects, images, galleries, and careers.
 
 - [Fleet Management System (Sistem Pengurusan Armada)](https://portfolio.xzett.me/project/fleet-management-system/)
   - **Status:** IN_DEV (v1.0.0) | Organization: Nurkamal Network Sdn Bhd
-  - **Tech Stack:** React, TypeScript, Tailwind CSS, PHP, Laravel, MySQL, Sanctum
-  - **Description:** Enterprise fleet management system with role-based dashboard, vehicle tracking, driver allocation, automated compliance alerts, and anti-brute-force security protections.
+  - **Tech Stack:** React, TypeScript, Tailwind CSS, Laravel 13, Laravel Sanctum, PHP, MySQL
+  - **Description:** Fleet management platform built with Laravel 13, Sanctum, and MySQL for vehicle record management and operational status workflows.
 
 - [Padetha Rusk](https://portfolio.xzett.me/project/padetha-rusk/)
   - **GitHub:** https://github.com/Irrfan47/padetha-rusk
   - **Status:** STABLE (v1.0.0)
-  - **Tech Stack:** React, Tailwind CSS, TypeScript, HTML
-  - **Description:** Digital brand platform for a 55-year-old Burmese tea-time brand, bridging traditional heritage aesthetics with modern web conventions.
-
-- [Budget Management System](https://portfolio.xzett.me/project/budget-management-system/)
-  - **GitHub:** https://github.com/Irrfan47/budget_management_system
-  - **Status:** STABLE (v1.0.0)
-  - **Tech Stack:** React, TypeScript, Tailwind CSS, Node.js, Express, MongoDB
-  - **Description:** Multi-role financial workflow system with RBAC, state machine transitions, optimistic UI updates, and real-time audit logging.
+  - **Tech Stack:** React, TypeScript, Tailwind CSS, Vite
+  - **Description:** Digital brand website concept for a 55-year-old Burmese tea-time rusk brand built with React and TypeScript.
 
 - [Equipment Management System](https://portfolio.xzett.me/project/equipment-management-system/)
   - **GitHub:** https://github.com/Irrfan47/equipment_management_system
-  - **Status:** LIVE (v1.0.0) | Organization: Nurkamal Network Sdn Bhd
-  - **Tech Stack:** PHP, MySQL, Tailwind CSS, FontAwesome, JavaScript
-  - **Description:** Asset tracking system with polymorphic equipment schemas, PDF inventory report generation, and maintenance scheduling.
+  - **Status:** LIVE (v1.0.0) | Organization: Albukhary International University (via Nurkamal)
+  - **Tech Stack:** PHP, MySQL, Tailwind CSS, JavaScript, FontAwesome
+  - **Description:** Equipment management application developed for Albukhary International University through Nurkamal.
 
 - [Quotation Management System](https://portfolio.xzett.me/project/quotation-management-system/)
   - **GitHub:** https://github.com/Irrfan47/quotation-management-system
   - **Status:** LIVE (v1.0.0) | Organization: Nurkamal Network Sdn Bhd
   - **Tech Stack:** PHP, MySQL, Bootstrap, JavaScript, FontAwesome
-  - **Description:** Multi-stage quotation workflow with staff workload balancing, approval chains, and real-time status tracking.
+  - **Description:** Internal quotation management application for creating, editing, and tracking client quotation statuses.
 
 - [Web App Vulnerability Scanner](https://portfolio.xzett.me/project/web-app-vulnerability-scanner/)
   - **GitHub:** https://github.com/Irrfan47/Web-Application-Vulnerability-Scanner
   - **Status:** FYP (v0.9.1)
-  - **Tech Stack:** Python, Flask, HTML, CSS, JavaScript
-  - **Description:** Automated security assessment tool detecting SQL injection, XSS, and server misconfigurations with 35% improved accuracy over baseline open-source tools.
+  - **Tech Stack:** Python, Flask, Flask-SocketIO, SQLite, HTML, CSS, JavaScript
+  - **Description:** University Final Year Project security scanner detecting SQLi, XSS, and server misconfigurations.

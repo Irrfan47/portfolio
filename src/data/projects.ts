@@ -1,3 +1,17 @@
+export interface ProjectArchitectureItem {
+  label: string;
+  value: string;
+}
+
+export interface ProjectSections {
+  overview: string;
+  challenges?: string;
+  solution?: string;
+  features?: string[];
+  architecture?: ProjectArchitectureItem[];
+  developmentStatus?: string;
+}
+
 export interface Project {
   id: string;
   name: string;
@@ -9,7 +23,8 @@ export interface Project {
     url?: string;
   };
   description: string;
-  fullDescription: string;
+  fullDescription?: string;
+  sections?: ProjectSections;
   techStack: string[];
   screenshots: string[];
   sourceCode?: string;
@@ -33,9 +48,18 @@ export const projects: Project[] = [
       logo: "/images/companies/aiu_logo.webp",
       url: "https://aiu.edu.my"
     },
-    description: "Web-based university procurement platform transitioning manual purchasing workflows into a centralized digital management system.",
-    fullDescription: "Enterprise procurement management system developed for Albukhary International University (AIU) to transition the university's procurement unit from manual, paper-based processes to a modern web-based management platform. Features end-to-end requisition handling, itemized quotation comparisons, approval workflows, and expenditure tracking tailored to institutional policies.\n\nChallenge: Cross-checking workflows across numerous administrative teams and departments to craft an intuitive, user-friendly UI while guaranteeing strict data-type accuracy and consistency with real-world daily procurement paperwork.\nSolution: Collaborated closely with multi-departmental stakeholders to map legacy paper forms into structured MySQL relational schemas. Developed responsive, type-safe React and TypeScript interfaces with rigorous frontend data validation, backed by secure PHP API services to streamline daily purchasing requests and status tracking.",
-    techStack: ["React", "TypeScript", "PHP", "MySQL", "Tailwind CSS"],
+    description: "Web-based procurement platform developed for Albukhary International University to digitize existing manual purchasing workflows.",
+    sections: {
+      overview: "A web-based procurement management platform developed for Albukhary International University to digitize its existing manual purchasing workflows.",
+      solution: "Built as a custom web application using React and TypeScript on the frontend, with a PHP backend and MySQL database aligned to the university's procurement requirements.",
+      architecture: [
+        { label: "Frontend", value: "React, TypeScript, Tailwind CSS" },
+        { label: "Backend", value: "PHP" },
+        { label: "Database", value: "MySQL" }
+      ],
+      developmentStatus: "Client project for Albukhary International University, currently in development; not publicly deployed."
+    },
+    techStack: ["React", "TypeScript", "Tailwind CSS", "PHP", "MySQL"],
     screenshots: [
       "/images/projects/procurement/procurement_1.webp",
       "/images/projects/procurement/procurement_2.webp",
@@ -45,10 +69,10 @@ export const projects: Project[] = [
       "/images/projects/procurement/procurement_6.webp"
     ],
     featured: true,
-    seoTitle: "AIU Procurement System — Digital University Purchasing Platform | Kaung Khant Mg Mg",
-    seoDescription: "Web-based procurement management platform for Albukhary International University transitioning manual purchasing into a modern digital workflow.",
+    seoTitle: "AIU Procurement System — Digital Purchasing",
+    seoDescription: "Web-based procurement platform for Albukhary International University, built to digitize the university's existing manual purchasing workflows.",
     schemaType: "WebApplication",
-    relatedProjectIds: ["allocation-management-system", "quotation-management-system", "budget-management-system"],
+    relatedProjectIds: ["allocation-management-system", "quotation-management-system"],
     lastModified: "2026-10-29"
   },
   {
@@ -58,11 +82,21 @@ export const projects: Project[] = [
     status: "IN_DEV",
     company: {
       name: "KKBDA Community Library",
-      logo: "/images/companies/kkbda_logo.svg",
+      logo: "/images/companies/kkbda_logo.svg"
     },
-    description: "Custom library management system modernizing legacy Koha operations, migrating 9,000+ bibliographic records with automated scheduled cron tasks.",
-    fullDescription: "Custom library management system built for the KKBDA community library in Jitra, Kedah, Malaysia. Commissioned to replace an outdated Koha setup with a tailored, modern web application offering streamlined book cataloging, patron management, barcode checkout, and circulation monitoring.\n\nChallenge: Seamlessly migrating historical data from the legacy Koha system into the new application, accurately transferring more than 9,000+ catalog records, patron memberships, borrow histories, and active circulation logs without data loss.\nSolution: Architected robust ETL migration scripts to parse, cleanse, and normalize legacy Koha records into a high-performance MySQL schema. Built a responsive React/TypeScript frontend backed by PHP endpoints, and configured automated background cron jobs for overdue calculation, fine assessment, membership status renewals, and system maintenance.",
-    techStack: ["React", "TypeScript", "PHP", "MySQL", "Tailwind CSS", "Cron Jobs"],
+    description: "Custom library management platform for KKBDA Community Library with completed Koha data migration, awaiting RFID integration before deployment.",
+    sections: {
+      overview: "A custom library management platform developed for KKBDA Community Library in Jitra, Kedah, Malaysia, to replace its legacy Koha installation.",
+      solution: "Built a custom library management application using React, TypeScript, PHP, and MySQL. Migration of existing Koha library data is complete. While the RFID reader hardware itself is working, web-app-to-RFID middleware integration and security-gate alarm/no-alarm testing remain pending.",
+      architecture: [
+        { label: "Frontend", value: "React, TypeScript, Tailwind CSS" },
+        { label: "Backend", value: "PHP" },
+        { label: "Database", value: "MySQL" },
+        { label: "Supporting", value: "Cron Jobs" }
+      ],
+      developmentStatus: "Final pre-deployment stage: the custom application is mostly completed and Koha data migration is finished, but the application has not yet been deployed while RFID middleware integration and gate alarm/no-alarm testing remain pending."
+    },
+    techStack: ["React", "TypeScript", "Tailwind CSS", "PHP", "MySQL", "Cron Jobs"],
     screenshots: [
       "/images/projects/kkbda/kkbda_1.webp",
       "/images/projects/kkbda/kkbda_2.webp",
@@ -73,8 +107,8 @@ export const projects: Project[] = [
       "/images/projects/kkbda/kkbda_7.webp"
     ],
     featured: true,
-    seoTitle: "KKBDA Library System — Custom Library Management & Koha Migration | Kaung Khant Mg Mg",
-    seoDescription: "Custom library management system for KKBDA Library in Jitra, Malaysia, featuring legacy Koha migration of 9k+ records and automated cron jobs.",
+    seoTitle: "KKBDA Library System — Custom Library Platform",
+    seoDescription: "Custom library management platform for KKBDA Community Library in Jitra, Malaysia, with completed Koha data migration and pre-deployment RFID testing.",
     schemaType: "WebApplication",
     relatedProjectIds: ["allocation-management-system", "enterprise-management-system", "helpdesk-system"],
     lastModified: "2026-10-29"
@@ -86,11 +120,27 @@ export const projects: Project[] = [
     status: "IN_DEV",
     company: {
       name: "Classical Architect",
-      logo: "/images/companies/classical_architect.webp",
+      logo: "/images/companies/classical_architect.webp"
     },
-    description: "Responsive showcase site with secure admin control panel, PHP backend, and MySQL database for real-time content and image updates.",
-    fullDescription: "A premium digital presence for classical architecture portfolios. Features a modern landing page combined with an administrative dashboard for full content and image management.\n\nChallenge: Creating an intuitive content management interface that allows dynamic layouts without sacrificing frontend performance or security.\nSolution: Developed a secure login page and comprehensive user management system alongside PHP endpoints to serve dynamic site configurations. Leveraged React and TypeScript on the client side for smooth rendering, allowing administrators to update descriptions and manage site photos in real-time.",
-    techStack: ["React", "TypeScript", "PHP", "MySQL", "Tailwind CSS"],
+    description: "Architectural showcase website with an admin panel for managing content, projects, images, galleries, and careers.",
+    sections: {
+      overview: "A custom architectural showcase website developed for Classical Architect, a client in Myanmar, presenting the company's architectural projects, visual work, and career opportunities.",
+      solution: "Developed a responsive website paired with an administrative control panel that allows authorized users to manage website content and text, architectural projects, images, galleries, and career-page information without editing source code.",
+      features: [
+        "Website content and text management",
+        "Architectural project management",
+        "Image and gallery management",
+        "Career-page management",
+        "Responsive website presentation"
+      ],
+      architecture: [
+        { label: "Frontend", value: "React, TypeScript, Tailwind CSS" },
+        { label: "Backend", value: "PHP" },
+        { label: "Database", value: "MySQL" }
+      ],
+      developmentStatus: "Client project for Classical Architect (Myanmar), currently in development; not publicly deployed."
+    },
+    techStack: ["React", "TypeScript", "Tailwind CSS", "PHP", "MySQL"],
     screenshots: [
       "/images/projects/classical/classical_1.webp",
       "/images/projects/classical/classical_2.webp",
@@ -100,7 +150,8 @@ export const projects: Project[] = [
       "/images/projects/classical/classical_6.webp"
     ],
     featured: true,
-    seoTitle: "Classical Architect — Architecture CMS & Admin Dashboard | Kaung Khant Mg Mg",
+    seoTitle: "Classical Architect — Architecture Website & CMS",
+    seoDescription: "Architectural showcase website for Classical Architect in Myanmar with an admin panel for managing content, projects, images, galleries, and careers.",
     schemaType: "CreativeWork",
     relatedProjectIds: ["padetha-rusk", "personal-portfolio", "filmophia"],
     lastModified: "2026-09-01"
@@ -115,9 +166,26 @@ export const projects: Project[] = [
       logo: "/images/companies/nurkamal_logo.webp",
       url: "https://nurkamal.com.my"
     },
-    description: "Enterprise fleet management system with role-based dashboard, vehicle tracking, driver allocation, and automated compliance alerts.",
-    fullDescription: "State-of-the-art secure fleet management platform designed for organizational logistics tracking. Features comprehensive vehicle lifecycles, booking workflows with checkout/checkin validations, compliance document expiry alerts, and advanced cybersecurity protections (persistent user lockouts on 5 failed attempts, API security headers, environment-scoped demo access, and strict rate limits).\n\nChallenge: Securing the authentication pipeline against distributed password-guessing and injection attacks while maintaining an accessible development sandbox.\nSolution: Implemented database-level user locking paired with unified error translations to counter brute-force tactics. Designed a dedicated SecureHeaders PHP middleware configuring restrictive Content-Security-Policies, X-Frame-Options, and HSTS. Constructed a conditional compilation process using Vite variables to completely hide developer credentials in production builds.",
-    techStack: ["React", "TypeScript", "Tailwind CSS", "PHP", "Laravel", "MySQL", "Sanctum"],
+    description: "Fleet management platform built with Laravel 13, Sanctum, and MySQL for vehicle record management and operational status workflows.",
+    sections: {
+      overview: "A fleet management platform developed for Nurkamal to provide a centralized web-based environment for vehicle record management and operational status workflows.",
+      solution: "Built a React-based frontend integrated with a Laravel 13 backend and Laravel Sanctum authentication, implementing vehicle record management and status-handling workflows for maintenance, accidents, and disposals.",
+      features: [
+        "Vehicle record management and operational status workflows",
+        "Maintenance-related status handling",
+        "Accident-related status handling",
+        "Disposal-related status handling",
+        "Backend API authentication using Laravel Sanctum"
+      ],
+      architecture: [
+        { label: "Frontend", value: "React, TypeScript, Tailwind CSS" },
+        { label: "Backend", value: "Laravel 13, PHP" },
+        { label: "Authentication", value: "Laravel Sanctum" },
+        { label: "Database", value: "MySQL" }
+      ],
+      developmentStatus: "Nurkamal client project awaiting Pull Request (PR); not publicly deployed."
+    },
+    techStack: ["React", "TypeScript", "Tailwind CSS", "Laravel 13", "Laravel Sanctum", "PHP", "MySQL"],
     screenshots: [
       "/images/projects/fleet/fleet1.webp",
       "/images/projects/fleet/fleet2.webp",
@@ -127,7 +195,8 @@ export const projects: Project[] = [
       "/images/projects/fleet/fleet6.webp"
     ],
     featured: true,
-    seoTitle: "Fleet Management System — Enterprise Fleet & Logistics Platform | Kaung Khant Mg Mg",
+    seoTitle: "Fleet Management System — Vehicle Management",
+    seoDescription: "Fleet management platform built with React, TypeScript, Laravel 13, Sanctum, and MySQL for vehicle records, maintenance, accident, and disposal workflows.",
     schemaType: "WebApplication",
     relatedProjectIds: ["allocation-management-system", "enterprise-management-system", "web-app-vulnerability-scanner"],
     lastModified: "2026-09-01"
@@ -142,9 +211,28 @@ export const projects: Project[] = [
       logo: "/images/companies/filmophia.webp",
       url: "https://filmophia.lovable.app/"
     },
-    description: "Real-time movie discovery platform with Supabase auth, TMDB integration, and glassmorphism UI achieving 60% reduction in API-related lag.",
-    fullDescription: "Entertainment discovery platform consuming the TMDB API with React Query caching layer to handle deep media asset trees without blocking the UI thread. Implemented Supabase-backed authentication with a personalized favorites system and real-time watchlist sync across devices.\n\nChallenge: Rendering hundreds of high-resolution poster images and live API data without degrading scroll performance or causing layout shifts.\nSolution: Built a multi-tier caching strategy with React Query (stale-while-revalidate), intersection-observer-based lazy loading, and hardware-accelerated Framer Motion transitions. Reduced API-related UI lag by 60% and achieved consistent 60fps scroll on mid-range devices.",
-    techStack: ["React", "TypeScript", "Supabase", "Tailwind CSS", "TMDB API", "Framer Motion"],
+    description: "Movie discovery web app with Supabase auth, TMDB integration, personal watchlists, and React Query caching.",
+    sections: {
+      overview: "Filmophia is a live movie discovery web application designed to help users explore films and maintain personal watchlists and favorites.",
+      solution: "Built with React and TypeScript, integrating TMDB for movie data and Supabase for authentication and user data, with TanStack React Query for server-state fetching and caching, Framer Motion for animations, and lazy-loaded media.",
+      features: [
+        "Movie discovery and browsing via TMDB API",
+        "Supabase user authentication",
+        "Personal watchlists and favorite movie collections",
+        "TanStack React Query data fetching and caching",
+        "Lazy-loaded media"
+      ],
+      architecture: [
+        { label: "Frontend", value: "React 18, TypeScript, Tailwind CSS" },
+        { label: "Data fetching", value: "TanStack React Query" },
+        { label: "Backend services", value: "Supabase" },
+        { label: "External API", value: "TMDB" },
+        { label: "Animation", value: "Framer Motion" },
+        { label: "Build tooling", value: "Vite" }
+      ],
+      developmentStatus: "Live personal project at filmophia.lovable.app."
+    },
+    techStack: ["React", "TypeScript", "Tailwind CSS", "TanStack React Query", "Supabase", "TMDB API", "Framer Motion", "Vite"],
     screenshots: [
       "/images/projects/filmophia/filmophia_1.webp",
       "/images/projects/filmophia/filmophia(2).webp",
@@ -154,12 +242,12 @@ export const projects: Project[] = [
     sourceCode: "https://github.com/Irrfan47/filmophia",
     liveUrl: "https://filmophia.lovable.app/",
     featured: true,
-    seoTitle: "Filmophia — Real-time Movie Discovery & Streaming Catalog | Kaung Khant Mg Mg",
+    seoTitle: "Filmophia — Movie Discovery with React & Supabase",
+    seoDescription: "Movie discovery web app built with React, TypeScript, TMDB API, and Supabase, featuring authentication, personal watchlists, favorites, and cached data.",
     schemaType: "WebApplication",
     relatedProjectIds: ["personal-portfolio", "classical-architect-landing-website", "padetha-rusk"],
     lastModified: "2026-09-01"
   },
-
   {
     id: "padetha-rusk",
     name: "Padetha Rusk",
@@ -169,9 +257,21 @@ export const projects: Project[] = [
       name: "Personal Project",
       logo: "/images/companies/personal-project.svg"
     },
-    description: "Heritage brand digital presence for a 55-year-old Burmese institution, increasing cross-generational engagement by 40%.",
-    fullDescription: "Digital transformation of a 55-year-old Burmese tea-time brand — built from scratch with a custom design system that bridges traditional heritage aesthetics with modern web conventions. The challenge was representing decades of brand identity without alienating younger audiences or losing the artisanal feel.\n\nChallenge: Modernizing a legacy brand's digital presence without diluting 55 years of heritage identity.\nSolution: Designed a custom color palette and typography system inspired by traditional Burmese packaging. Implemented scroll-driven storytelling with performance-optimized image sequences. Achieved a 40% increase in cross-generational digital engagement measured via analytics.",
-    techStack: ["React", "Tailwind CSS", "TypeScript", "HTML"],
+    description: "Digital brand website concept for a 55-year-old Burmese tea-time rusk brand built with React and TypeScript.",
+    sections: {
+      overview: "A digital brand website concept for Padetha Rusk, a 55-year-old Burmese tea-time rusk brand, presenting its heritage through a contemporary web interface.",
+      solution: "Developed a responsive brand website using React, TypeScript, and Tailwind CSS.",
+      features: [
+        "Heritage-focused brand presentation",
+        "Responsive website design"
+      ],
+      architecture: [
+        { label: "Frontend", value: "React 18, TypeScript, Tailwind CSS" },
+        { label: "Build tooling", value: "Vite" }
+      ],
+      developmentStatus: "Stable personal project concept; no public deployment."
+    },
+    techStack: ["React", "TypeScript", "Tailwind CSS", "Vite"],
     screenshots: [
       "/images/projects/padetha/pdt1.webp",
       "/images/projects/padetha/pdt2.webp",
@@ -179,36 +279,10 @@ export const projects: Project[] = [
     ],
     sourceCode: "https://github.com/Irrfan47/padetha-rusk",
     featured: true,
-    seoTitle: "Padetha Rusk — Heritage Brand Digital Platform & UX Design | Kaung Khant Mg Mg",
+    seoTitle: "Padetha Rusk — Heritage Brand Website & UI Design",
+    seoDescription: "Digital brand website concept for Padetha Rusk, a 55-year-old Burmese tea-time rusk brand, built with React, TypeScript, and Tailwind CSS.",
     schemaType: "CreativeWork",
     relatedProjectIds: ["classical-architect-landing-website", "personal-portfolio", "filmophia"],
-    lastModified: "2026-09-01"
-  },
-  {
-    id: "budget-management-system",
-    name: "Budget Management System",
-    version: "v1.0.0",
-    status: "STABLE",
-    company: {
-      name: "Personal Project",
-      logo: "/images/companies/personal-project.svg"
-    },
-    description: "Multi-role financial workflow system with RBAC, state machine transitions, and real-time audit logging.",
-    fullDescription: "Multi-role financial workflow system managing program lifecycle from draft to approval. Implemented RBAC with four distinct permission levels, optimistic UI updates for concurrent budget edits, and PDF report generation with real-time audit logging. Reduced cross-team approval cycles by enforcing state machine transitions at the API layer.\n\nChallenge: Managing high-complexity state for multi-step financial workflows where concurrent edits from different departments could cause data races and approval conflicts.\nSolution: Architected a centralized state management pattern with optimistic locking, where each budget edit is validated against a version hash before commit. Built a state machine at the API layer that enforces Draft → Review → Approved → Completed transitions, preventing invalid state jumps. Reduced cross-component communication errors by 80%.",
-    techStack: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Express", "MongoDB"],
-    screenshots: [
-      "/images/projects/budget/bg1.webp",
-      "/images/projects/budget/bg2.webp",
-      "/images/projects/budget/bg3.webp",
-      "/images/projects/budget/bg4.webp",
-      "/images/projects/budget/bg5.webp",
-      "/images/projects/budget/bg6.webp"
-    ],
-    sourceCode: "https://github.com/Irrfan47/budget_management_system",
-    featured: true,
-    seoTitle: "Budget Management System — Multi-Role Financial Workflow Engine | Kaung Khant Mg Mg",
-    schemaType: "WebApplication",
-    relatedProjectIds: ["allocation-management-system", "quotation-management-system", "enterprise-management-system"],
     lastModified: "2026-09-01"
   },
   {
@@ -221,9 +295,23 @@ export const projects: Project[] = [
       logo: "/images/companies/nurkamal_logo.webp",
       url: "https://nurkamal.com.my"
     },
-    description: "Government allocation platform serving 500+ concurrent users with role-based document workflows and budget audit trails.",
-    fullDescription: "Production government system managing state-level resource allocations for Kedah, Malaysia. Handles role-based document workflows, budget tracking with historical audit trails, and interactive dashboards aggregating data across multiple departments. Currently serving 500+ concurrent users in a live government environment.\n\nChallenge: Building a system that handles real organizational complexity — multi-department coordination, strict permission hierarchies, and audit requirements for government compliance.\nSolution: Designed a granular RBAC system with department-scoped permissions, implemented document version control with full audit trails, and built real-time budget dashboards with drill-down capability. The PHP backend enforces business rules at the API layer, preventing unauthorized state transitions.",
-    techStack: ["React", "TypeScript", "PHP", "MySQL", "Tailwind CSS"],
+    description: "Live Kedah government resource allocation platform with role-based access, budget views, and document history.",
+    sections: {
+      overview: "A live government resource allocation platform developed by Nurkamal for Kedah, Malaysia, providing a centralized environment for managing budget allocation information and department workflows.",
+      solution: "Developed using React and TypeScript with a PHP backend and MySQL database, implementing role-based routing, budget allocation tables, and document history tracking.",
+      features: [
+        "Role-based access and page redirection",
+        "Department-related budget views and allocation tables",
+        "Document history and version tracking"
+      ],
+      architecture: [
+        { label: "Frontend", value: "React, TypeScript, Tailwind CSS" },
+        { label: "Backend", value: "PHP" },
+        { label: "Database", value: "MySQL" }
+      ],
+      developmentStatus: "Publicly accessible live Kedah government platform at peruntukan.kedah.gov.my."
+    },
+    techStack: ["React", "TypeScript", "Tailwind CSS", "PHP", "MySQL"],
     screenshots: [
       "/images/projects/allocation/pms_1.webp",
       "/images/projects/allocation/pms_2.webp",
@@ -231,9 +319,10 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://peruntukan.kedah.gov.my",
     featured: true,
-    seoTitle: "Allocation Management System — Government Resource Platform | Kaung Khant Mg Mg",
+    seoTitle: "Allocation Management System — Kedah Government",
+    seoDescription: "Live government resource allocation platform for Kedah, Malaysia, built with React, TypeScript, PHP, and MySQL with role-based access and document history.",
     schemaType: "WebApplication",
-    relatedProjectIds: ["fleet-management-system", "budget-management-system", "enterprise-management-system"],
+    relatedProjectIds: ["fleet-management-system", "enterprise-management-system"],
     lastModified: "2026-09-01"
   },
   {
@@ -246,9 +335,25 @@ export const projects: Project[] = [
       logo: "/images/companies/nurkamal_logo.webp",
       url: "https://nurkamal.com.my"
     },
-    description: "Enterprise ticket management with real-time notifications, SLA tracking, and analytics dashboards for support operations.",
-    fullDescription: "Enterprise ticket management system designed to streamline support operations across multiple departments. Features real-time notification pipeline, file attachment handling with size/type validation, SLA tracking with escalation rules, and analytics dashboards that surface resolution time trends.\n\nChallenge: Building a notification system that reliably delivers ticket updates without polling overhead, while maintaining ticket state consistency across concurrent agent sessions.\nSolution: Implemented a real-time notification architecture using server-sent events, with a fallback polling mechanism for unreliable connections. Built an optimistic UI layer that reflects ticket status changes immediately while reconciling with the server state asynchronously. Improved average ticket resolution time by providing agents with actionable analytics.",
-    techStack: ["React", "TypeScript", "PHP", "MySQL", "Tailwind CSS", "Vite"],
+    description: "Enterprise support ticketing platform with ticket discussions, database-backed notifications, and email alerts.",
+    sections: {
+      overview: "An enterprise helpdesk platform developed for Nurkamal to organize support requests, manage ticket discussions, and provide notification functionality through a centralized web application.",
+      solution: "Developed using React and TypeScript with a PHP (PDO) backend and MySQL database, using database-backed notifications and PHPMailer email alerts to support ticket interactions.",
+      features: [
+        "Support ticket management",
+        "Ticket comments and discussion history",
+        "Database-backed notifications",
+        "Email notifications via PHPMailer"
+      ],
+      architecture: [
+        { label: "Frontend", value: "React, TypeScript, Tailwind CSS, Vite" },
+        { label: "Backend", value: "PHP (PDO)" },
+        { label: "Database", value: "MySQL" },
+        { label: "Email", value: "PHPMailer" }
+      ],
+      developmentStatus: "Publicly accessible live Nurkamal application at helpdesk.nurkamal.com.my."
+    },
+    techStack: ["React", "TypeScript", "Tailwind CSS", "Vite", "PHP", "MySQL", "PHPMailer"],
     screenshots: [
       "/images/projects/helpdesk/helpdesk_1.webp",
       "/images/projects/helpdesk/helpdesk_2.webp",
@@ -257,7 +362,8 @@ export const projects: Project[] = [
     sourceCode: "https://github.com/Irrfan47/helpdesk",
     liveUrl: "https://helpdesk.nurkamal.com.my/",
     featured: true,
-    seoTitle: "Helpdesk System — Enterprise Ticket Management & SLA Tracking | Kaung Khant Mg Mg",
+    seoTitle: "Helpdesk System — Enterprise Ticket Management",
+    seoDescription: "Enterprise support ticketing platform built with React, TypeScript, PHP, and MySQL, featuring ticket comments, database notifications, and email alerts.",
     schemaType: "WebApplication",
     relatedProjectIds: ["enterprise-management-system", "equipment-management-system", "quotation-management-system"],
     lastModified: "2026-09-01"
@@ -272,9 +378,19 @@ export const projects: Project[] = [
       logo: "/images/companies/nurkamal_logo.webp",
       url: "https://nurkamal.com.my"
     },
-    description: "Asset tracking system with PDF reporting, role-based CRUD, and equipment lifecycle management.",
-    fullDescription: "Equipment lifecycle management system tracking assets from procurement through maintenance to decommission. Features role-based CRUD with four permission tiers, automated PDF report generation for inventory audits, and a maintenance scheduling system with overdue alerts.\n\nChallenge: Designing a data model flexible enough to track diverse equipment types (vehicles, IT assets, tools) with varying metadata schemas, while maintaining consistent reporting.\nSolution: Implemented a polymorphic equipment schema with type-specific metadata fields stored as structured JSON, enabling unified CRUD operations across equipment categories. Built a PDF generation pipeline using server-side templating that handles dynamic column layouts based on equipment type.",
-    techStack: ["PHP", "MySQL", "Tailwind CSS", "FontAwesome", "JavaScript"],
+    description: "Equipment management application developed for Albukhary International University through Nurkamal.",
+    sections: {
+      overview: "An equipment management application developed through Nurkamal for Albukhary International University, providing a dedicated digital platform for equipment-related management.",
+      solution: "Developed using PHP and MySQL, with a web interface built using JavaScript and Tailwind CSS.",
+      architecture: [
+        { label: "Frontend", value: "JavaScript, Tailwind CSS" },
+        { label: "Backend", value: "PHP" },
+        { label: "Database", value: "MySQL" },
+        { label: "Icons", value: "FontAwesome" }
+      ],
+      developmentStatus: "Actual AIU client project via Nurkamal, believed to be used internally; no public deployment."
+    },
+    techStack: ["PHP", "MySQL", "Tailwind CSS", "JavaScript", "FontAwesome"],
     screenshots: [
       "/images/projects/equipment/equipment_1.webp",
       "/images/projects/equipment/equipment_2.webp",
@@ -284,7 +400,8 @@ export const projects: Project[] = [
     ],
     sourceCode: "https://github.com/Irrfan47/equipment_management_system",
     featured: false,
-    seoTitle: "Equipment Management System — Asset Lifecycle Tracking & Audits | Kaung Khant Mg Mg",
+    seoTitle: "Equipment Management System — Asset Management",
+    seoDescription: "Equipment management application developed for Albukhary International University through Nurkamal, using PHP, MySQL, Tailwind CSS, and JavaScript.",
     schemaType: "WebApplication",
     relatedProjectIds: ["fleet-management-system", "enterprise-management-system", "helpdesk-system"],
     lastModified: "2026-09-01"
@@ -299,8 +416,25 @@ export const projects: Project[] = [
       logo: "/images/companies/nurkamal_logo.webp",
       url: "https://nurkamal.com.my"
     },
-    description: "Multi-stage quotation workflow with staff allocation, real-time status tracking, and approval chains.",
-    fullDescription: "Multi-stage quotation management system enabling the full lifecycle from draft creation through approval chains to client delivery. Implements staff assignment with workload balancing, real-time status tracking across departments, and role-based visibility controls.\n\nChallenge: Coordinating quotation approval across multiple stakeholders with different availability schedules, while preventing bottlenecks in the approval pipeline.\nSolution: Built a priority queue-based assignment system that factors in staff workload and department capacity. Implemented notification chains that escalate stalled quotations after configurable SLA thresholds, reducing average approval turnaround time.",
+    description: "Internal quotation management application for creating, editing, and tracking client quotation statuses.",
+    sections: {
+      overview: "An internal quotation management application used at Nurkamal to organize quotation records, provide staff access, and monitor quotation statuses.",
+      solution: "Developed using PHP and MySQL with a Bootstrap interface for quotation creation and editing, status tracking, staff views, dashboard reporting, and email notifications.",
+      features: [
+        "Quotation creation and editing",
+        "Quotation status tracking",
+        "Staff-facing views",
+        "Dashboard charts",
+        "Email notifications"
+      ],
+      architecture: [
+        { label: "Frontend", value: "Bootstrap, JavaScript" },
+        { label: "Backend", value: "PHP" },
+        { label: "Database", value: "MySQL" },
+        { label: "Icons", value: "FontAwesome" }
+      ],
+      developmentStatus: "Internal Nurkamal system; no public deployment."
+    },
     techStack: ["PHP", "MySQL", "Bootstrap", "JavaScript", "FontAwesome"],
     screenshots: [
       "/images/projects/quotes/quotes_1.webp",
@@ -311,9 +445,10 @@ export const projects: Project[] = [
     ],
     sourceCode: "https://github.com/Irrfan47/quotation-management-system",
     featured: false,
-    seoTitle: "Quotation Management System — B2B Workflow & Approval Engine | Kaung Khant Mg Mg",
+    seoTitle: "Quotation Management System — PHP & MySQL",
+    seoDescription: "Internal quotation management app at Nurkamal built with PHP, MySQL, and Bootstrap for quotation editing, status tracking, charts, and email alerts.",
     schemaType: "WebApplication",
-    relatedProjectIds: ["budget-management-system", "enterprise-management-system", "helpdesk-system"],
+    relatedProjectIds: ["enterprise-management-system", "helpdesk-system"],
     lastModified: "2026-09-01"
   },
   {
@@ -325,9 +460,26 @@ export const projects: Project[] = [
       name: "Personal Project",
       logo: "/images/companies/personal-project.svg"
     },
-    description: "Automated security scanner detecting SQLi, XSS, and misconfigurations with 35% improved accuracy over baseline tools.",
-    fullDescription: "Automated web application security tool performing targeted vulnerability assessments for SQL injection, cross-site scripting, and server misconfigurations. Features a Flask-based web interface for scan configuration and comprehensive HTML/PDF reporting with severity classifications.\n\nChallenge: Minimizing false positives in vulnerability detection across varying web architectures — different frameworks, templating engines, and WAF configurations produce wildly different response patterns.\nSolution: Developed a custom regex-based scanning engine with recursive payload testing that adapts its detection strategy based on initial response fingerprinting. Implemented a confidence scoring system that categorizes findings by severity and likelihood, resulting in a 35% improvement in detection accuracy compared to baseline open-source scanners.",
-    techStack: ["Python", "Flask", "HTML", "CSS", "JavaScript"],
+    description: "University Final Year Project security scanner detecting SQLi, XSS, and server misconfigurations.",
+    sections: {
+      overview: "A web application security scanner developed as a university Final Year Project to identify common web security weaknesses through automated scanning techniques.",
+      solution: "Developed using Python and Flask with Flask-SocketIO for real-time scan updates, implementing scanning modules for SQL injection, cross-site scripting, and server misconfigurations alongside SQLite scan history and remediation guidance.",
+      features: [
+        "SQL injection scanning",
+        "Cross-site scripting detection",
+        "Server misconfiguration scanning",
+        "Real-time scan updates via Flask-SocketIO",
+        "SQLite scan history and remediation guidance"
+      ],
+      architecture: [
+        { label: "Backend", value: "Python, Flask" },
+        { label: "Real-time", value: "Flask-SocketIO" },
+        { label: "Database", value: "SQLite" },
+        { label: "Frontend", value: "HTML, CSS, JavaScript" }
+      ],
+      developmentStatus: "Completed university Final Year Project; no public deployment."
+    },
+    techStack: ["Python", "Flask", "Flask-SocketIO", "SQLite", "HTML", "CSS", "JavaScript"],
     screenshots: [
       "/images/projects/wavs/WAVS_1.webp",
       "/images/projects/wavs/WAVS_2.webp",
@@ -335,7 +487,8 @@ export const projects: Project[] = [
     ],
     sourceCode: "https://github.com/Irrfan47/Web-Application-Vulnerability-Scanner",
     featured: false,
-    seoTitle: "Web App Vulnerability Scanner — SQL Injection & XSS Security Tool | Kaung Khant Mg Mg",
+    seoTitle: "Web App Vulnerability Scanner — Python & Flask",
+    seoDescription: "University Final Year Project web scanner built with Python, Flask, and Flask-SocketIO to detect SQL injection, XSS, and server misconfigurations.",
     schemaType: "SoftwareApplication",
     relatedProjectIds: ["fleet-management-system", "enterprise-management-system", "personal-portfolio"],
     lastModified: "2026-09-01"
@@ -350,9 +503,29 @@ export const projects: Project[] = [
       logo: "/images/companies/nurkamal_logo.webp",
       url: "https://nurkamal.com.my"
     },
-    description: "Unified enterprise platform integrating ticketing, quotations, fleet tracking, and analytics across 6 operational modules.",
-    fullDescription: "Unified enterprise platform consolidating six operational modules — ticketing, quotation management, fleet tracking, staff management, inventory control, and executive dashboards — into a single system. Designed to replace multiple disconnected spreadsheets and legacy tools with a centralized data layer.\n\nChallenge: Integrating six independently-designed operational modules into a unified system without data silos, while maintaining per-module access control and preserving existing business workflows.\nSolution: Designed a shared database schema with module-scoped views and cross-module reference integrity. Built a unified dashboard that aggregates KPIs from all modules using Chart.js with lazy-loaded data fetching. Implemented a role-based navigation system where each user sees only the modules relevant to their department, reducing onboarding time for new staff.",
-    techStack: ["PHP", "MySQL", "Bootstrap 5", "JavaScript", "FontAwesome", "Chart.js"],
+    description: "Unified six-module enterprise management platform integrating tickets, staff, cards, quotations, vehicles, and stock.",
+    sections: {
+      overview: "A unified six-module enterprise management platform developed for Nurkamal, bringing six operational management modules together within a single web application.",
+      solution: "Developed using PHP and MySQL with a Bootstrap 5 frontend, consolidating six operational modules alongside executive dashboards and data visualization.",
+      features: [
+        "Ticket management",
+        "Staff management",
+        "Cards and qualification management",
+        "Quotation management",
+        "Vehicle management",
+        "Stock-level management",
+        "Executive dashboards and Chart.js / DataTables views"
+      ],
+      architecture: [
+        { label: "Backend", value: "PHP 7.4+/8.x" },
+        { label: "Database", value: "MySQL / MariaDB" },
+        { label: "Frontend", value: "Bootstrap 5, jQuery, DataTables, Chart.js" },
+        { label: "Email", value: "PHPMailer" },
+        { label: "Icons", value: "FontAwesome 6" }
+      ],
+      developmentStatus: "Publicly accessible live Nurkamal application at ems.nurkamal.com.my."
+    },
+    techStack: ["PHP", "MySQL", "Bootstrap 5", "jQuery", "DataTables", "Chart.js", "PHPMailer", "FontAwesome"],
     screenshots: [
       "/images/projects/ems/ems_1.webp",
       "/images/projects/ems/ems_2.webp",
@@ -363,7 +536,8 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://ems.nurkamal.com.my/",
     featured: true,
-    seoTitle: "Enterprise Management System — Unified ERP & Operational Modules | Kaung Khant Mg Mg",
+    seoTitle: "Enterprise Management System — Six-Module Platform",
+    seoDescription: "Unified six-module enterprise management platform for Nurkamal consolidating tickets, staff, cards, quotations, vehicles, and stock in PHP and MySQL.",
     schemaType: "WebApplication",
     relatedProjectIds: ["fleet-management-system", "helpdesk-system", "quotation-management-system"],
     lastModified: "2026-09-01"
@@ -378,9 +552,25 @@ export const projects: Project[] = [
       logo: "/images/companies/personal-project.svg",
       url: "https://portfolio.xzett.me/"
     },
-    description: "Performance-optimized portfolio with Nothing OS aesthetic, custom spring-physics cursor, and 98 Lighthouse score.",
-    fullDescription: "Personal portfolio built with a Nothing OS-inspired design language — featuring a custom spring-physics cursor, terminal-style boot sequence, and bento grid layout. Optimized for Core Web Vitals with prerendered HTML for SEO, Brotli compression, and intelligent code splitting.\n\nChallenge: Achieving premium animation quality (custom cursor, page transitions, scroll-driven effects) while maintaining sub-100ms interaction latency on lower-end mobile devices.\nSolution: Implemented hardware-accelerated spring physics using Framer Motion's useSpring with tuned stiffness/damping values. Separated animation-heavy components into lazy-loaded chunks, prerendered static HTML with Puppeteer for instant first paint, and achieved a 98 Lighthouse Performance score with a 12kB first-paint bundle.",
-    techStack: ["React", "TypeScript", "Tailwind CSS", "Vite", "Framer Motion"],
+    description: "Nothing OS-inspired developer portfolio with custom React SSR prerendering on Cloudflare Workers.",
+    sections: {
+      overview: "A personal developer portfolio built around a Nothing OS-inspired monochrome visual identity, presenting development projects, experience, and contact links through a custom interactive interface.",
+      solution: "Developed using React 18 and TypeScript, with custom SSR prerendering powered by Node.js, esbuild, and React's renderToString to generate static HTML, sitemaps, and JSON-LD at build time for search engine crawlability.",
+      features: [
+        "Nothing OS-inspired monochrome interface with custom spring-physics cursor and terminal boot sequence",
+        "Build-time React SSR prerendering (prerender.mjs)",
+        "Dynamic project metadata, sitemap generation, and JSON-LD structured data",
+        "Gzip and Brotli pre-compressed static assets"
+      ],
+      architecture: [
+        { label: "Frontend", value: "React 18, TypeScript, Tailwind CSS" },
+        { label: "Animation", value: "Framer Motion" },
+        { label: "Build & SSR", value: "Vite, esbuild, Node.js, React renderToString" },
+        { label: "Hosting", value: "Cloudflare Workers Static Assets" }
+      ],
+      developmentStatus: "Live personal website at portfolio.xzett.me."
+    },
+    techStack: ["React", "TypeScript", "Tailwind CSS", "Framer Motion", "Vite", "Cloudflare Workers"],
     screenshots: [
       "/images/projects/portfolio/portfolio1.webp",
       "/images/projects/portfolio/portfolio2.webp",
@@ -390,10 +580,10 @@ export const projects: Project[] = [
     sourceCode: "https://github.com/Irrfan47/portfolio",
     liveUrl: "https://portfolio.xzett.me/",
     featured: true,
-    seoTitle: "Personal Portfolio — Nothing OS Aesthetic & React Architecture | Kaung Khant Mg Mg",
+    seoTitle: "Personal Portfolio — React SSR & Nothing OS Design",
+    seoDescription: "Nothing OS-inspired developer portfolio built with React, TypeScript, Tailwind CSS, Framer Motion, and custom React SSR prerendering on Cloudflare Workers.",
     schemaType: "CreativeWork",
     relatedProjectIds: ["filmophia", "padetha-rusk", "web-app-vulnerability-scanner"],
     lastModified: "2026-09-01"
   }
 ];
-

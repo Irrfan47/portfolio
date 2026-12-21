@@ -134,9 +134,84 @@ const ProjectDetail = () => {
                   <Terminal className="w-4 h-4" />
                   <span>cat README.md</span>
                 </div>
-                <p className="text-foreground leading-relaxed whitespace-pre-wrap">
-                  {project.fullDescription}
-                </p>
+                {project.sections ? (
+                  <div className="space-y-5">
+                    <section>
+                      <h2 className="font-mono text-xs uppercase tracking-wider text-nothing-red mb-1.5">
+                        Overview
+                      </h2>
+                      <p className="text-foreground leading-relaxed">
+                        {project.sections.overview}
+                      </p>
+                    </section>
+
+                    {project.sections.challenges && (
+                      <section>
+                        <h2 className="font-mono text-xs uppercase tracking-wider text-nothing-red mb-1.5">
+                          Challenges
+                        </h2>
+                        <p className="text-foreground leading-relaxed">
+                          {project.sections.challenges}
+                        </p>
+                      </section>
+                    )}
+
+                    {project.sections.solution && (
+                      <section>
+                        <h2 className="font-mono text-xs uppercase tracking-wider text-nothing-red mb-1.5">
+                          Solution &amp; Implementation
+                        </h2>
+                        <p className="text-foreground leading-relaxed">
+                          {project.sections.solution}
+                        </p>
+                      </section>
+                    )}
+
+                    {project.sections.features && project.sections.features.length > 0 && (
+                      <section>
+                        <h2 className="font-mono text-xs uppercase tracking-wider text-nothing-red mb-1.5">
+                          Key Features
+                        </h2>
+                        <ul className="list-disc list-inside space-y-1 text-foreground leading-relaxed">
+                          {project.sections.features.map((feature) => (
+                            <li key={feature}>{feature}</li>
+                          ))}
+                        </ul>
+                      </section>
+                    )}
+
+                    {project.sections.architecture && project.sections.architecture.length > 0 && (
+                      <section>
+                        <h2 className="font-mono text-xs uppercase tracking-wider text-nothing-red mb-1.5">
+                          Technical Architecture
+                        </h2>
+                        <ul className="space-y-1 text-foreground leading-relaxed">
+                          {project.sections.architecture.map((item) => (
+                            <li key={item.label}>
+                              <span className="text-muted-foreground">{item.label}:</span>{" "}
+                              {item.value}
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+                    )}
+
+                    {project.sections.developmentStatus && (
+                      <section>
+                        <h2 className="font-mono text-xs uppercase tracking-wider text-nothing-red mb-1.5">
+                          Development Status
+                        </h2>
+                        <p className="text-foreground leading-relaxed">
+                          {project.sections.developmentStatus}
+                        </p>
+                      </section>
+                    )}
+                  </div>
+                ) : (
+                  <p className="text-foreground leading-relaxed whitespace-pre-wrap">
+                    {project.fullDescription}
+                  </p>
+                )}
               </div>
 
               <div className="flex gap-4">

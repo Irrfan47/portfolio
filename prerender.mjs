@@ -126,11 +126,9 @@ function injectProjectSEO(html, seo) {
     modified = modified.replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:image" content="${seo.ogImage}" />`);
   }
 
-  // Scope homepage ProfilePage / WebSite JSON-LD blocks
+  // Scope homepage ProfilePage / WebSite JSON-LD blocks to homepage only
   if (!seo.isHomepage) {
     modified = modified.replace(/\s*<script[^>]*data-homepage-schema="true"[^>]*>[\s\S]*?<\/script>/gi, "");
-  }
-  if (seo.noIndex) {
     modified = modified.replace(/\s*<script[^>]*data-website-schema="true"[^>]*>[\s\S]*?<\/script>/gi, "");
   }
 
