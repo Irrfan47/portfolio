@@ -122,6 +122,12 @@ Full-stack developer with production experience shipping features used by govern
   - **Tech Stack:** React, TypeScript, Tailwind CSS, Vite
   - **Description:** Digital brand website concept for a 55-year-old Burmese tea-time rusk brand built with React and TypeScript.
 
+- [Budget Management System](https://portfolio.xzett.me/project/budget-management-system/)
+  - **GitHub:** https://github.com/Irrfan47/budget_management_system
+  - **Status:** STABLE (v1.0.0)
+  - **Tech Stack:** React, TypeScript, Tailwind CSS, Node.js, Express, MongoDB
+  - **Description:** MERN-stack financial management recreation of a government-style budget allocation workflow.
+
 - [Equipment Management System](https://portfolio.xzett.me/project/equipment-management-system/)
   - **GitHub:** https://github.com/Irrfan47/equipment_management_system
   - **Status:** LIVE (v1.0.0) | Organization: Albukhary International University (via Nurkamal)

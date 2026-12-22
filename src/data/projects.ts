@@ -72,7 +72,7 @@ export const projects: Project[] = [
     seoTitle: "AIU Procurement System — Digital Purchasing",
     seoDescription: "Web-based procurement platform for Albukhary International University, built to digitize the university's existing manual purchasing workflows.",
     schemaType: "WebApplication",
-    relatedProjectIds: ["allocation-management-system", "quotation-management-system"],
+    relatedProjectIds: ["allocation-management-system", "quotation-management-system", "budget-management-system"],
     lastModified: "2026-10-29"
   },
   {
@@ -286,6 +286,43 @@ export const projects: Project[] = [
     lastModified: "2026-09-01"
   },
   {
+    id: "budget-management-system",
+    name: "Budget Management System",
+    version: "v1.0.0",
+    status: "STABLE",
+    company: {
+      name: "Personal Project",
+      logo: "/images/companies/personal-project.svg"
+    },
+    description: "MERN-stack financial management recreation of a government-style budget allocation workflow.",
+    sections: {
+      overview: "An independent MERN-stack recreation of the Allocation Management System concept. This personal project explores how a government-style budget allocation workflow can be implemented using the JavaScript-based MERN technology stack.",
+      solution: "Developed as an independent application using React and TypeScript on the frontend, with Node.js and Express powering the backend and MongoDB providing data storage.",
+      architecture: [
+        { label: "Frontend", value: "React, TypeScript, Tailwind CSS" },
+        { label: "Backend", value: "Node.js, Express" },
+        { label: "Database", value: "MongoDB" }
+      ],
+      developmentStatus: "Stable personal project; no public deployment."
+    },
+    techStack: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Express", "MongoDB"],
+    screenshots: [
+      "/images/projects/budget/bg1.webp",
+      "/images/projects/budget/bg2.webp",
+      "/images/projects/budget/bg3.webp",
+      "/images/projects/budget/bg4.webp",
+      "/images/projects/budget/bg5.webp",
+      "/images/projects/budget/bg6.webp"
+    ],
+    sourceCode: "https://github.com/Irrfan47/budget_management_system",
+    featured: true,
+    seoTitle: "Budget Management System — MERN Financial Platform",
+    seoDescription: "MERN-stack financial application recreating a government-style budget allocation workflow using React, TypeScript, Node.js, Express, and MongoDB.",
+    schemaType: "CreativeWork",
+    relatedProjectIds: ["allocation-management-system", "quotation-management-system", "enterprise-management-system"],
+    lastModified: "2026-09-01"
+  },
+  {
     id: "allocation-management-system",
     name: "Allocation Management System",
     version: "v2.0.0",
@@ -322,7 +359,7 @@ export const projects: Project[] = [
     seoTitle: "Allocation Management System — Kedah Government",
     seoDescription: "Live government resource allocation platform for Kedah, Malaysia, built with React, TypeScript, PHP, and MySQL with role-based access and document history.",
     schemaType: "WebApplication",
-    relatedProjectIds: ["fleet-management-system", "enterprise-management-system"],
+    relatedProjectIds: ["fleet-management-system", "budget-management-system", "enterprise-management-system"],
     lastModified: "2026-09-01"
   },
   {
@@ -448,7 +485,7 @@ export const projects: Project[] = [
     seoTitle: "Quotation Management System — PHP & MySQL",
     seoDescription: "Internal quotation management app at Nurkamal built with PHP, MySQL, and Bootstrap for quotation editing, status tracking, charts, and email alerts.",
     schemaType: "WebApplication",
-    relatedProjectIds: ["enterprise-management-system", "helpdesk-system"],
+    relatedProjectIds: ["budget-management-system", "enterprise-management-system", "helpdesk-system"],
     lastModified: "2026-09-01"
   },
   {
