@@ -90,6 +90,12 @@ Full-stack developer with production experience shipping features used by govern
   - **Tech Stack:** React, TypeScript, Tailwind CSS, Framer Motion, Vite, Cloudflare Workers
   - **Description:** Nothing OS-inspired developer portfolio with custom React SSR prerendering on Cloudflare Workers.
 
+- [n8n Careers Job Monitor](https://portfolio.xzett.me/project/n8n-careers-job-monitor/)
+  - **GitHub:** https://github.com/Irrfan47/n8n-careers-job-monitor
+  - **Status:** LIVE (v1.0.0)
+  - **Tech Stack:** n8n, JavaScript, Telegram Bot API, REST API, Cloudflare Tunnel
+  - **Description:** Automated n8n workflow and Telegram bot monitoring company careers pages, filtering target dev roles, and deduplicating digests via Data Tables.
+
 - [AIU Procurement System](https://portfolio.xzett.me/project/aiu-procurement-system/)
   - **Status:** IN_DEV (v1.0.0) | Organization: Albukhary International University
   - **Tech Stack:** React, TypeScript, Tailwind CSS, PHP, MySQL

@@ -290,19 +290,17 @@ const ProjectDetail = () => {
 
               {project.screenshots.length > 0 ? (
                 <div className="relative group">
-                  <div className="aspect-video bg-muted border border-nothing-border overflow-hidden relative rounded-lg">
+                  <div className="bg-muted/40 border border-nothing-border overflow-hidden relative rounded-lg flex items-center justify-center">
                     <AnimatePresence mode="wait" initial={false}>
                       <motion.img
                         key={currentImageIndex}
                         src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}${project.screenshots[currentImageIndex]}`}
                         alt={`${project.name} — project screenshot ${currentImageIndex + 1}`}
-                        width={1920}
-                        height={1080}
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.2 }}
-                        className="w-full h-full object-cover"
+                        className="w-full h-auto max-h-[75vh] object-contain block"
                         loading={currentImageIndex === 0 ? "eager" : "lazy"}
                       />
                     </AnimatePresence>

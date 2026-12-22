@@ -585,5 +585,47 @@ export const projects: Project[] = [
     schemaType: "CreativeWork",
     relatedProjectIds: ["filmophia", "padetha-rusk", "web-app-vulnerability-scanner"],
     lastModified: "2026-09-01"
+  },
+  {
+    id: "n8n-careers-job-monitor",
+    name: "n8n Careers Job Monitor",
+    version: "v1.0.0",
+    status: "LIVE",
+    company: {
+      name: "Personal Project",
+      logo: "/images/companies/personal-project.svg",
+      url: "https://github.com/Irrfan47/n8n-careers-job-monitor"
+    },
+    description: "Automated n8n workflow and Telegram bot monitoring company careers pages, filtering target dev roles, and deduplicating digests via Data Tables.",
+    sections: {
+      overview: "An automated n8n workflow system that monitors multiple company careers pages on a daily schedule and on demand via Telegram commands (/run, /jobs), normalizing heterogeneous HTML and JSON feeds into one canonical schema and delivering HTML-formatted job digests.",
+      solution: "Built as a unified 22-node n8n workflow combining a 09:00 daily schedule, manual trigger, and authorized Telegram bot intake over Cloudflare Tunnel. Uses built-in n8n Data Tables (Job Sources, Seen Jobs, Job Digests, Workflow Errors) for zero-credential persistence, trigger-aware branching for silent scheduled empty runs vs. instant Telegram replies, and a shared Error Trigger workflow for failure telemetry.",
+      features: [
+        "Config-driven multi-source scraping across SSR HTML and Next.js JSON APIs (ZeroSoft, Andersen, Fingent, Digital Gravity)",
+        "Keyword-based role filtering (Frontend, Backend, Fullstack, React, TypeScript, PHP, Laravel)",
+        "Stateful deduplication via Seen Jobs Data Table (rowNotExists keyed by sourceKey::jobUrl)",
+        "On-demand Telegram bot commands (/run, /jobs) with chat authorization and HTTPS webhook",
+        "Single-execution digest aggregation (executeOnce: true) with HTML escaping and 4096-char Telegram cap",
+        "Two-layer error handling: 3x HTTP retry + per-source error branch and shared Error Trigger workflow"
+      ],
+      architecture: [
+        { label: "Orchestration", value: "n8n Workflow Engine, Schedule & Telegram Triggers" },
+        { label: "Parsing & Logic", value: "JavaScript (n8n Code Node), HTML/JSON Normalization, Luxon" },
+        { label: "Storage", value: "n8n Data Tables (Job Sources, Seen Jobs, Job Digests, Workflow Errors)" },
+        { label: "Notifications & Tunnel", value: "Telegram Bot API, Cloudflare Tunnel (HTTPS Webhook)" }
+      ],
+      developmentStatus: "Live personal automation running on self-hosted n8n with Cloudflare Tunnel; sanitized workflow JSONs published on GitHub."
+    },
+    techStack: ["n8n", "JavaScript", "Telegram Bot API", "REST API", "Cloudflare Tunnel"],
+    screenshots: [
+      "/images/projects/n8n-careers-monitor/n8n_careers_1.jpg"
+    ],
+    sourceCode: "https://github.com/Irrfan47/n8n-careers-job-monitor",
+    featured: true,
+    seoTitle: "n8n Careers Job Monitor — Automated Job & Telegram Bot",
+    seoDescription: "Automated n8n workflow and Telegram bot monitoring company careers pages, normalizing HTML and JSON feeds, deduplicating via Data Tables, and sending daily job digests.",
+    schemaType: "SoftwareApplication",
+    relatedProjectIds: ["personal-portfolio", "web-app-vulnerability-scanner", "kkbda-library-system"],
+    lastModified: "2026-12-22"
   }
 ];
