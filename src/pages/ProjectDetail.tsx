@@ -14,6 +14,7 @@ const ProjectDetail = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    setCurrentImageIndex(0);
 
     if (project) {
       const seo = getProjectSEO(project);
@@ -26,6 +27,11 @@ const ProjectDetail = () => {
   if (!project) {
     return <NotFound />;
   }
+
+  const safeImageIndex =
+    project.screenshots.length > 0
+      ? Math.min(currentImageIndex, project.screenshots.length - 1)
+      : 0;
 
   const nextImage = () => {
     setCurrentImageIndex((prev) =>
@@ -290,18 +296,18 @@ const ProjectDetail = () => {
 
               {project.screenshots.length > 0 ? (
                 <div className="relative group">
-                  <div className="bg-muted/40 border border-nothing-border overflow-hidden relative rounded-lg flex items-center justify-center">
+                  <div className="aspect-video bg-muted/40 border border-nothing-border overflow-hidden relative rounded-lg flex items-center justify-center">
                     <AnimatePresence mode="wait" initial={false}>
                       <motion.img
-                        key={currentImageIndex}
-                        src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}${project.screenshots[currentImageIndex]}`}
-                        alt={`${project.name} — project screenshot ${currentImageIndex + 1}`}
+                        key={`${project.id}-${safeImageIndex}`}
+                        src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}${project.screenshots[safeImageIndex]}`}
+                        alt={`${project.name} — project screenshot ${safeImageIndex + 1}`}
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.2 }}
-                        className="w-full h-auto max-h-[75vh] object-contain block"
-                        loading={currentImageIndex === 0 ? "eager" : "lazy"}
+                        className="w-full h-full object-contain block"
+                        loading="eager"
                       />
                     </AnimatePresence>
 
@@ -309,6 +315,8 @@ const ProjectDetail = () => {
                     {project.screenshots.length > 1 && (
                       <>
                         <button
+                          type="button"
+                          aria-label="Previous screenshot"
                           onClick={prevImage}
                           className="absolute left-4 top-1/2 -translate-y-1/2 bg-card/80 border border-nothing-border hover:border-nothing-red text-foreground p-2 rounded-full transition-all hover:scale-110 z-10"
                         >
@@ -316,6 +324,8 @@ const ProjectDetail = () => {
                         </button>
 
                         <button
+                          type="button"
+                          aria-label="Next screenshot"
                           onClick={nextImage}
                           className="absolute right-4 top-1/2 -translate-y-1/2 bg-card/80 border border-nothing-border hover:border-nothing-red text-foreground p-2 rounded-full transition-all hover:scale-110 z-10"
                         >
@@ -325,7 +335,7 @@ const ProjectDetail = () => {
                         {/* Page Indicator */}
                         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-card/80 border border-nothing-border px-4 py-1 rounded-full z-10">
                           <span className="font-mono text-xs text-foreground">
-                            {currentImageIndex + 1} / {project.screenshots.length}
+                            {safeImageIndex + 1} / {project.screenshots.length}
                           </span>
                         </div>
                       </>
